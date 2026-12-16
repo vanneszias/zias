@@ -1,0 +1,20 @@
+---
+import Essay from "../components/Essay.astro";
+import Sheet from "../components/Sheet.astro";
+import { link, words } from "../copy";
+import { loadPortfolio } from "../work";
+
+// The page for a wrong address.
+const en = Astro.locals.en;
+const ui = en ? "en" : "nl";
+const copy = words(en);
+const { essays, work } = await loadPortfolio(en);
+// The language links stay on the address that was asked for.
+const path = Astro.originPathname.replace(/^\/en(?=\/|$)/, "");
+---
+<Sheet {en} {path} {work} chapters={essays} title="404" hidden>
+  <Essay id="lost" page {ui} lang={ui} number="404" title={copy.lost.title}>
+    <p>{copy.lost.text}</p>
+    <p><a href={link(en)}>{copy.lost.home} <span aria-hidden="true">→</span></a></p>
+  </Essay>
+</Sheet>

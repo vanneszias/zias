@@ -1,0 +1,20 @@
+---
+import { anchor, plain } from "../writing";
+
+// A text block of an essay. On the homepage an essay sits two levels down,
+// under "teksten" and its own title, so its headings step down with it.
+const { node, shift = 2 } = Astro.props as {
+  node: { style?: string };
+  shift?: number;
+};
+const level = /^h[1-6]$/.test(node.style ?? "")
+  ? Math.min(Number(node.style?.[1]) + shift, 6)
+  : 0;
+// Whichever tag it becomes, it is typed as a plain element so it can carry an id.
+const Tag = (
+  level ? `h${level}` : node.style === "blockquote" ? "blockquote" : "p"
+) as "p";
+// A page of its own lists its chapters, so those headings can be jumped to.
+const id = !shift && node.style === "h2" ? anchor(plain(node)) : undefined;
+---
+<Tag id={id}><slot /></Tag>

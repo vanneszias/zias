@@ -1,0 +1,25 @@
+---
+import { elsewhere, link, mail, words } from "../copy";
+
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const copy = words(en).contact;
+---
+<footer class="sheet" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="unseen">{copy.title}</h2>
+  <p class="invite">{copy.invite}</p>
+  <a class="mail" href={`mailto:${mail}`}>{mail}</a>
+  <a class="back" href="#top">{copy.top} <span aria-hidden="true">↑</span></a>
+  <ul class="elsewhere">
+    {elsewhere.map((place) => (
+      <li><a href={place.href} rel="me noopener" lang="en">{place.label} <span aria-hidden="true">↗</span></a></li>
+    ))}
+  </ul>
+  <ul class="small-print">
+    <li><a href={link(en, "/privacy")}>{copy.privacy}</a></li>
+    <li><a href={link(en, "/imprint")}>{copy.imprint}</a></li>
+    <li>© {new Date().getFullYear()} Zias van Nes</li>
+  </ul>
+</footer>

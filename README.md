@@ -1,73 +1,76 @@
-# Zias
+# zias
 
-The website for Zias, built on a CMS so the content can be edited without code changes.
-
-- **Site**: [Astro](https://astro.build) with the EmDash CMS, server-rendered on Cloudflare Workers, with a D1 database for content and an R2 bucket for media.
-- **Design system**: Tailwind theme, fonts and Astro components shared across the site.
-- **Blocks**: typed page blocks (a schema and a renderer for each) that pages are composed from in the CMS.
+The site at [zias.be](https://zias.be): one [Astro](https://astro.build) project with the [EmDash](https://github.com/emdash-cms/emdash) CMS inside it, server-rendered on Cloudflare Workers. Content sits in a D1 database, uploaded media in an R2 bucket.
 
 ## Layout
 
 ```
-apps/
-  site/      @zias/site  Astro + EmDash site, deployed with Workers Builds
-  og/        @zias/og    Cloudflare Worker that renders Open Graph images
-packages/
-  ui/        @zias/ui      design system: theme, fonts, Astro components
-  blocks/    @zias/blocks  block schemas and renderers used by pages
-  config/                  shared TypeScript config
+src/
+  pages/        the routes: homepage, thesis, case studies, privacy and colophon, 404, RSS
+  components/   the page shell, the reading tools, an essay, a figure
+  styles/       layout.css (grid, type, colour) and motion.css (scroll-driven motion)
+  work/         one folder per case study: study.ts and its pictures
+  fonts/        Jost and Standard, with their licences
+  copy.ts       every word of the interface, in Dutch and English
+  writing.ts    loads the essays and the thesis from the CMS
+  middleware.ts takes /en off the address and remembers the language
+seed/           the CMS schema and starter content for a fresh database
+brand/          voice, colour and typography guides
+public/         og.png, the picture shown when a link is shared
+cloudflare.config.ts   the Worker: name, domains, database, bucket, sessions
 ```
 
-## Prerequisites
+## Where the content lives
 
-- [Bun](https://bun.sh) (the version pinned in `package.json`)
-- A Cloudflare account, for deploys
+| What                     | Where                                             |
+| ------------------------ | ------------------------------------------------- |
+| Essays and the thesis    | The CMS, collection `posts`. The thesis is the post with slug `thesis`. |
+| Interface text, privacy, colophon | `src/copy.ts`                            |
+| Case studies             | `src/work/<slug>/study.ts`, pictures next to it   |
+
+The order in `src/work/index.ts` controls the homepage, menu and next-project links. Each study has a short introduction, credits and illustrated chapters in Dutch and English. When the thesis is published, it follows the case studies in Work. The other posts appear in full on the homepage and in the RSS feed by excerpt.
+
+Dutch is served at `/…` and English at `/en/…`. Every page is one file that speaks both.
 
 ## Getting started
+
+You need [Bun](https://bun.sh) (the version pinned in `package.json`) and Node 22.18 or later.
 
 ```bash
 bun install
 bun run dev
 ```
 
-Then open the site at the URL the dev server prints. The CMS admin is at `/_emdash/admin`. On first visit it runs setup and registers a passkey for the admin account.
-
-A site without the status entry, and so every fresh database, shows only the under construction page. Signed in to the admin you see the real site. To open it to visitors, go to **Site > Site status** in the admin and switch off **Under construction**; the message on that page is edited there too.
-
-The schema and starter content live in `apps/site/seed/`; page block types come from `packages/blocks` and are merged in automatically. A fresh database gets the schema on first request, and the pages and posts once the admin setup has run. Local state is kept in `apps/site/.wrangler` and `apps/site/.emdash`, both git-ignored.
+The site runs at <http://localhost:4401> and the CMS admin at `/_emdash/admin`. On a fresh database the first visit to the admin runs the setup and registers a passkey. The schema from `seed/seed.json` is applied on the first request, the starter posts once the setup is done. Local state is kept in `.cloudflare/` and `.emdash/`, both git-ignored.
 
 ## Commands
 
-Run from the repo root:
-
-| Command               | What it does                              |
-| --------------------- | ----------------------------------------- |
-| `bun run dev`         | Start the apps in development mode        |
-| `bun run build`       | Build all apps                            |
-| `bun run check-types` | Type-check all apps                       |
-| `bun run check`       | Format and lint with Biome (writes fixes) |
-| `bun run deploy`      | Build and deploy the apps by hand         |
-
-Within `apps/site`, `bun run types` regenerates the EmDash types, and `bun run preview` serves the production build locally.
+| Command           | What it does                                        |
+| ----------------- | --------------------------------------------------- |
+| `bun run dev`     | Start the site in development mode on port 4401     |
+| `bun run build`   | Build for Cloudflare into `.cloudflare/output`      |
+| `bun run preview` | Serve the production build locally                  |
+| `bun run check`   | Type-check, then format and lint with Biome (writes fixes) |
+| `bun run deploy`  | Build and deploy by hand                            |
 
 ## Deployment
 
-Both Workers deploy through [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), Cloudflare's Git integration. There is no GitHub Actions workflow.
+The site deploys through [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), Cloudflare's Git integration with GitHub. There is no GitHub Actions workflow. The Worker itself is described in `cloudflare.config.ts`; the build settings live in the Cloudflare dashboard, under the Worker `zias-site` > Settings > Build:
 
-| Worker      | Root directory | Build command   | Domains                  |
-| ----------- | -------------- | --------------- | ------------------------ |
-| `zias-site` | `apps/site`    | `bun run build` | `zias.be`, `www.zias.be` |
-| `zias-og`   | `apps/og`      | (none)          | `og.zias.be`             |
+| Setting         | Value                     |
+| --------------- | ------------------------- |
+| Root directory  | `/`                       |
+| Build command   | (empty)                   |
+| Deploy command  | `npx cf deploy`           |
+| Preview command | `npx cf previews deploy`  |
 
-- A push to `master` runs `wrangler deploy`, which also attaches the custom domains in `routes`.
-- Every other branch and pull request runs `wrangler preview`. That gives the branch its own Preview URL on `workers.dev`, and Cloudflare comments it on the PR.
-- Previews use separate resources from the `previews` block in each `wrangler.jsonc` (D1 `zias-site-preview`, R2 `zias-media-preview` and `zias-og-images-preview`, a preview session KV), so a PR never reads or writes production content.
-- Build variables: production sets `PUBLIC_OPENPANEL_CLIENT_ID`; previews leave it empty, so they send no analytics.
+- A push to `master` builds and deploys to `zias.be` and `www.zias.be`.
+- Every other branch gets a Preview with its own URL on `workers.dev`.
+- A Preview uses its own database, bucket and sessions (`zias-site-preview`, `zias-media-preview`), so a branch never reads or writes what is live.
+- After an EmDash upgrade, pending database migrations run on the first request.
 
-To deploy by hand, run `bun run deploy` from the repo root.
+To check a deploy without uploading anything, run `npx cf deploy --dry-run`.
 
-## Tooling
+## Old addresses
 
-- [Bun workspaces](https://bun.sh/docs/install/workspaces) for packages
-- [Turborepo](https://turbo.build) to run tasks across the workspace (`turbo.json`)
-- [Biome](https://biomejs.dev) for formatting and linting (`biome.json`)
+The previous site had `/journal`, `/journal/<slug>` and `/thesis/<n>`. They redirect to the homepage chapter or the thesis page (`astro.config.mjs` and `src/pages/journal/[slug].ts`).

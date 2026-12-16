@@ -1,0 +1,100 @@
+---
+import type { PortableTextBlock } from "emdash";
+import { PortableText } from "emdash/ui";
+import PageProse from "./PageProse.astro";
+import Prose from "./Prose.astro";
+
+// One piece of reading: a pinned head on the left, the text on the right.
+// The homepage stacks five of these. The thesis and the small pages are one each.
+interface Props {
+  id: string;
+  title: string;
+  /** The language of the interface around the text. */
+  ui: string;
+  /** The language the text itself is written in. */
+  lang?: string;
+  number?: string;
+  meta?: string;
+  /** A page of its own, where the title is the page's first heading. */
+  page?: boolean;
+  /** Set the title at chapter size, for a page with a one-word name. */
+  display?: boolean;
+  home?: { href: string; label: string };
+  chapters?: { id: string; label: string }[];
+  chaptersLabel?: string;
+  /** Where the reader can go when the text runs out. */
+  after?: { href: string; label: string };
+  content?: PortableTextBlock[];
+}
+const {
+  id,
+  title,
+  ui,
+  lang = "en",
+  number,
+  meta,
+  page,
+  display,
+  home,
+  chapters,
+  chaptersLabel,
+  after,
+  content,
+} = Astro.props;
+const Title = page ? "h1" : "h3";
+---
+<article class:list={["sheet essay", { page }]} id={id} aria-labelledby={`${id}-title`} lang={lang}>
+  <header class="essay-head">
+    {home && <a class="home" href={home.href} lang={ui}><span aria-hidden="true">←</span> {home.label}</a>}
+    {number && <p class="number" aria-hidden="true">{number}</p>}
+    <Title id={`${id}-title`} class:list={["title", { display }]}>{title}</Title>
+    {meta && <p class="meta" lang={ui}>{meta}</p>}
+    {chapters ? (
+      <div class="pinned">
+        <nav class="toc" aria-label={chaptersLabel} lang={ui}>
+          <ol lang={lang}>
+            {chapters.map((chapter) => <li><a href={`#${chapter.id}`}>{chapter.label}</a></li>)}
+          </ol>
+        </nav>
+        <i class="progress" aria-hidden="true"></i>
+      </div>
+    ) : (
+      <i class="progress" aria-hidden="true"></i>
+    )}
+  </header>
+  <div class="prose">
+    {content
+      ? <PortableText value={content} components={{ block: page ? PageProse : Prose }} />
+      : <slot />}
+    {after && <p class="after" lang={ui}><a href={after.href}><span aria-hidden="true">↑</span> {after.label}</a></p>}
+  </div>
+</article>
+<script>
+  // On a long page, mark the chapter being read in the list beside it.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+  const headings = links.map((a) => document.getElementById(a.hash.slice(1)));
+  let queued = false;
+  function mark() {
+    queued = false;
+    const line = window.innerHeight * 0.4;
+    let current = -1;
+    headings.forEach((heading, i) => {
+      if (heading && heading.getBoundingClientRect().top < line) current = i;
+    });
+    links.forEach((a, i) => {
+      if (i === current) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  if (links.length) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!queued) window.requestAnimationFrame(mark);
+        queued = true;
+      },
+      { passive: true },
+    );
+    mark();
+  }
+</script>

@@ -1,0 +1,108 @@
+---
+import Essay from "../components/Essay.astro";
+import Sheet from "../components/Sheet.astro";
+import { link, words } from "../copy";
+import { loadPortfolio } from "../work";
+
+// The homepage: the cover, the work list, and every essay in full.
+const en = Astro.locals.en;
+const copy = words(en);
+const { essays, work } = await loadPortfolio(en);
+const sections = [
+  { id: "werk", label: copy.work.title, invitation: copy.cover.toWork },
+  {
+    id: "teksten",
+    label: copy.writing.title,
+    invitation: copy.cover.toWriting,
+  },
+  {
+    id: "contact",
+    label: copy.contact.title,
+    invitation: copy.cover.toContact,
+  },
+];
+// The arrow stays on the line of a title's last word.
+const split = (title: string) => {
+  const cut = title.lastIndexOf(" ") + 1;
+  return [title.slice(0, cut), title.slice(cut)];
+};
+const stops = [
+  { id: "top", label: "zias" },
+  sections[0],
+  sections[1],
+  ...essays.map((essay) => ({
+    id: essay.id,
+    label: essay.number,
+    title: essay.title,
+  })),
+  sections[2],
+];
+---
+<Sheet {en} {work} chapters={essays} {stops}>
+  <section aria-labelledby="name" class="sheet cover">
+    <h1 id="name"><span>zias</span></h1>
+    <div class="intro">
+      {copy.cover.intro.map((paragraph) => <p>{paragraph}</p>)}
+      <nav class="jump" aria-label={copy.cover.jump}>
+        {sections.map(({ id, label, invitation }) => (
+          <a href={`#${id}`}>
+            <span class="invitation">{invitation}</span><span class="short">{label}</span> <span aria-hidden="true">↓</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+  <section class="sheet work" id="werk" aria-labelledby="work-title">
+    <h2 class="work-head" id="work-title">{copy.work.title}</h2>
+    <ol class="contents projects">
+      {work.map((item) => (
+        <li>
+          <a href={link(en, item.path)}>
+            <img
+              src={item.image.src}
+              width={item.image.width}
+              height={item.image.height}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="n" aria-hidden="true">{item.number}</span>
+            <span class="title" lang={item.lang}>
+              {split(item.name)[0]}<span class="keep">{split(item.name)[1]} <span class="arrow" aria-hidden="true">→</span></span>
+            </span>
+            <span class="meta">{item.meta}</span>
+            <span class="lead">{item.summary}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="sheet writing" id="teksten" aria-labelledby="writing-title">
+    <h2 id="writing-title">{copy.writing.title}</h2>
+    <p class="side">{copy.writing.side}</p>
+    <ol class="contents">
+      {essays.map((essay) => (
+        <li>
+          <a href={`#${essay.id}`}>
+            <span class="n" aria-hidden="true">{essay.number}</span>
+            <span class="title" lang="en">
+              {split(essay.title)[0]}<span class="keep">{split(essay.title)[1]} <span class="arrow" aria-hidden="true">↓</span></span>
+            </span>
+            {essay.lead && <span class="lead" lang={essay.leadLang}>{essay.lead}</span>}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+  {essays.map((essay) => (
+    <Essay
+      id={essay.id}
+      number={essay.number}
+      title={essay.title}
+      meta={essay.meta}
+      ui={en ? "en" : "nl"}
+      after={{ href: "#teksten", label: copy.writing.all }}
+      content={essay.content}
+    />
+  ))}
+</Sheet>

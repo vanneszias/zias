@@ -1,0 +1,36 @@
+---
+import Essay from "../components/Essay.astro";
+import Sheet from "../components/Sheet.astro";
+import { link, words } from "../copy";
+import { loadPortfolio } from "../work";
+
+// The two small pages: privacy and the colophon. Their text lives in copy.ts.
+const en = Astro.locals.en;
+const ui = en ? "en" : "nl";
+const copy = words(en);
+const slug = Astro.params.slug ?? "";
+const legal = Object.hasOwn(copy.legal, slug)
+  ? copy.legal[slug as keyof typeof copy.legal]
+  : undefined;
+if (!legal) return Astro.rewrite("/404");
+const { essays, work } = await loadPortfolio(en);
+---
+<Sheet {en} path={`/${slug}`} {work} chapters={essays} title={legal.title}>
+  <Essay
+    id={slug}
+    page
+    display
+    {ui}
+    lang={ui}
+    home={{ href: link(en), label: copy.page.home }}
+    title={legal.title}
+    meta={legal.note || undefined}
+  >
+    {legal.sections.map((section) => (
+      <>
+        <h2>{section.heading}</h2>
+        {section.text.map((paragraph) => <p set:html={paragraph} />)}
+      </>
+    ))}
+  </Essay>
+</Sheet>

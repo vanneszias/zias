@@ -1,0 +1,50 @@
+---
+import Essay from "../components/Essay.astro";
+import Sheet from "../components/Sheet.astro";
+import { link, words } from "../copy";
+import { loadPortfolio } from "../work";
+import { anchor, plain } from "../writing";
+
+// The thesis: one long text, with its chapter list pinned beside it.
+const en = Astro.locals.en;
+const copy = words(en);
+const { essays, thesis, work } = await loadPortfolio(en);
+if (!thesis) return Astro.rewrite("/404");
+
+const chapters = (thesis.data.content ?? [])
+  .filter((block) => block._type === "block" && block.style === "h2")
+  .map((block) => ({ id: anchor(plain(block)), label: plain(block) }));
+// On a phone the chapter list scrolls away, so the header steps through them.
+const stops = [
+  { id: "top", label: copy.tools.start },
+  ...chapters.map((chapter, i) => ({
+    id: chapter.id,
+    label: String(i + 1).padStart(2, "0"),
+    title: chapter.label,
+  })),
+  { id: "contact", label: copy.contact.title },
+];
+const minutes = thesis.data.read_time && `${thesis.data.read_time} min`;
+---
+<Sheet
+  {en}
+  path="/thesis"
+  {work} chapters={essays}
+  title={thesis.data.title}
+  description={copy.thesis.description || thesis.data.excerpt}
+  {stops}
+  rail={false}
+>
+  <Essay
+    id="thesis"
+    page
+    ui={en ? "en" : "nl"}
+    {chapters}
+    chaptersLabel={copy.page.chapters}
+    home={{ href: link(en, "", "#werk"), label: copy.work.back }}
+    number={String((thesis.data.publishedAt ?? new Date()).getFullYear())}
+    title={thesis.data.title}
+    meta={[copy.thesis.kind, minutes].filter(Boolean).join(" · ")}
+    content={thesis.data.content}
+  />
+</Sheet>

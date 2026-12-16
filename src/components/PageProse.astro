@@ -1,0 +1,7 @@
+---
+import Prose from "./Prose.astro";
+
+// On a page of its own the title is the first heading, so nothing steps down.
+const { node } = Astro.props;
+---
+<Prose {node} shift={0}><slot /></Prose>

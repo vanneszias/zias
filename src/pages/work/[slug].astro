@@ -1,0 +1,86 @@
+---
+import Figure from "../../components/Figure.astro";
+import Sheet from "../../components/Sheet.astro";
+import { link, words } from "../../copy";
+import { loadPortfolio } from "../../work";
+import type { Text } from "../../work/types";
+
+// One case study: what the project is, a few facts, then the story in
+// chapters with captures of the real thing between the paragraphs.
+const en = Astro.locals.en;
+const copy = words(en);
+const { essays, work } = await loadPortfolio(en);
+const at = work.findIndex((item) => item.study?.slug === Astro.params.slug);
+const study = work[at]?.study;
+if (!study) return Astro.rewrite("/404");
+
+const t = (text: Text) => (en ? text.en : text.nl);
+const next = work[(at + 1) % work.length];
+const numbered = study.chapters.map((chapter, i) => ({
+  ...chapter,
+  number: String(i + 1).padStart(2, "0"),
+}));
+const facts = [
+  { label: copy.work.facts.client, value: t(study.facts.client) },
+  { label: copy.work.facts.role, value: t(study.facts.role) },
+  ...(study.facts.team
+    ? [{ label: copy.work.facts.team, value: t(study.facts.team) }]
+    : []),
+];
+const stops = [
+  { id: "top", label: copy.tools.start },
+  ...numbered.map((chapter) => ({
+    id: chapter.id,
+    label: chapter.number,
+    title: t(chapter.title),
+  })),
+  { id: "contact", label: copy.contact.title },
+];
+---
+<Sheet {en} path={work[at].path} {work} chapters={essays} title={study.name} description={t(study.summary)} {stops}>
+  <article class="study" aria-labelledby="study-title">
+    <header class="sheet study-head">
+      <a class="home" href={link(en, "", "#werk")}><span aria-hidden="true">←</span> {copy.work.back}</a>
+      <h1 id="study-title" class="title display">{study.name}</h1>
+      <p class="meta">{work[at].meta}</p>
+      <p class="lead" set:html={t(study.lead)} />
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd set:html={fact.value} />
+          </div>
+        ))}
+        <div>
+          <dt>{copy.work.facts.where}</dt>
+          <dd><a href={study.slug === "zias" ? link(en) : study.url} rel="noopener">{study.address} <span aria-hidden="true">↗</span></a></dd>
+        </div>
+      </dl>
+    </header>
+    <div class="sheet study-cover">
+      <Figure shot={study.cover} {en} first />
+    </div>
+    {numbered.map((chapter) => (
+      <section class="sheet chapter" id={chapter.id} aria-labelledby={`${chapter.id}-title`}>
+        <h2 class="heading" id={`${chapter.id}-title`}><span class="n" aria-hidden="true">{chapter.number}</span>{t(chapter.title)}</h2>
+        {chapter.blocks.map((block) =>
+          block.kind === "text" ? (
+            <p class="text" set:html={t(block.text)} />
+          ) : block.kind === "shot" ? (
+            <Figure shot={block.shot} {en} />
+          ) : (
+            <div class="shots">{block.shots.map((shot) => <Figure {shot} {en} />)}</div>
+          ),
+        )}
+      </section>
+    ))}
+    {next.path !== work[at].path && (
+      <nav class="sheet onward" aria-label={copy.work.next}>
+        <a href={link(en, next.path)}>
+          <span class="label">{copy.work.next}</span>
+          <span class="name" lang={next.lang}>{next.name} <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </nav>
+    )}
+  </article>
+</Sheet>

@@ -1,0 +1,1240 @@
+@font-face {
+  font-family: Jost;
+  src: url("../fonts/jost.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Standard;
+  src: url("../fonts/standard-book.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Standard;
+  src: url("../fonts/standard-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  /* Every colour is a pair: on white paper, and on the black of the ink. */
+  --ground: light-dark(#fff, #101011);
+  --ink: light-dark(#101011, #f4f3ee);
+  --cobalt: light-dark(#123fca, #6b8afd);
+  --red: light-dark(#f53621, #ff5640);
+  --paper: light-dark(#f8f7f2, #1b1b1d);
+  --guide: light-dark(rgb(255 0 145 / 65%), rgb(255 70 170 / 42%));
+  /* Rules between rows, and text that steps back. */
+  --rule: color-mix(in srgb, var(--ink) 22%, transparent);
+  --quiet: color-mix(in srgb, var(--ink) 62%, transparent);
+  --reading: Standard, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: Jost, sans-serif;
+  --columns: 12;
+  --gutter: clamp(14px, 1.2vw, 21px);
+  --width: min(77.5%, 1359px);
+  --small: clamp(1rem, 1.1vw, 1.125rem);
+  --space: clamp(7rem, 14vw, 16rem);
+  --section: calc(var(--space) * 0.54);
+  --pin: clamp(6rem, 15svh, 9.5rem);
+  font: 400 clamp(1.125rem, 1.44vw, 1.3125rem) / 1.28 var(--reading);
+  color: var(--ink);
+  background: var(--ground);
+  font-synthesis: none;
+  /* The device decides, until the switch in the header says otherwise. */
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+ol,
+ul,
+dialog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+main {
+  overflow-x: clip;
+}
+::selection {
+  color: var(--ground);
+  background: var(--cobalt);
+}
+button:disabled {
+  cursor: default;
+}
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+  color: inherit;
+  touch-action: manipulation;
+}
+button {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  background: none;
+}
+button,
+a {
+  text-decoration: none;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.055em;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+a:hover,
+button:hover:enabled {
+  color: var(--cobalt);
+}
+p {
+  text-wrap: pretty;
+}
+p + p {
+  margin-top: 1.04em;
+}
+h1,
+h2,
+h3,
+.number,
+.contents .title,
+.contents .n,
+.mail {
+  font-family: var(--display);
+  font-weight: 365;
+  line-height: 0.96;
+  letter-spacing: -0.034em;
+}
+h1 {
+  font-size: min(18vw, 310px);
+  margin-left: -0.018em;
+  line-height: 0.88;
+}
+h2 {
+  font-size: min(10vw, 176px);
+}
+h3,
+.essay .title,
+.contents .title,
+.contents .n {
+  font-size: clamp(1.55rem, 3.2vw, 3.1rem);
+  line-height: 1.05;
+  font-weight: 425;
+}
+figure {
+  min-width: 0;
+}
+figcaption {
+  margin-top: 0.7em;
+  font-size: var(--small);
+  line-height: 1.35;
+  color: var(--quiet);
+}
+.skip {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  z-index: 20;
+  background: var(--ground);
+  padding: 0.5em 0.8em;
+  color: var(--cobalt);
+}
+/* Headings that a screen reader needs and the layout already says another way. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  top: 1rem;
+}
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  width: var(--width);
+  margin-inline: auto;
+  column-gap: var(--gutter);
+}
+.guides {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+}
+.guides i {
+  border-inline: 1px solid var(--guide);
+  transform-origin: top;
+}
+:root[data-lines="off"] .guides i {
+  transform: scaleY(0);
+}
+.tools {
+  position: fixed;
+  inset: clamp(18px, 2vw, 34px) 1.45vw auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  font-size: 0.78rem;
+  z-index: 7;
+  pointer-events: none;
+}
+.tools > * {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+}
+.tools a,
+.tools button {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 3vw, 52px);
+  height: 46px;
+}
+.tools nav a[aria-current] {
+  color: var(--cobalt);
+  text-decoration: underline;
+}
+/* Three switches are one too many to sit side by side in the margin. */
+.switches {
+  flex-direction: column-reverse;
+}
+.stepper,
+.reading {
+  display: none;
+}
+.tools svg {
+  width: min(2.85vw, 48px);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+}
+.grid-toggle svg,
+.theme-toggle svg {
+  stroke-width: 1.45;
+}
+.theme-toggle .half {
+  fill: currentColor;
+  stroke: none;
+}
+.theme-toggle[aria-pressed="true"] svg {
+  rotate: 180deg;
+}
+.grid-toggle[aria-pressed="true"] .pupil,
+.grid-toggle[aria-pressed="false"] .lashes {
+  display: none;
+}
+/* Where you are on a long page, in the left margin. Sections go by name,
+   the essays and chapters by the number printed beside them. */
+.rail {
+  position: fixed;
+  top: 50%;
+  left: 1.45vw;
+  z-index: 6;
+  translate: 0 -50%;
+  font-size: 0.72rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rail.away {
+  display: none;
+}
+.rail ol {
+  list-style: none;
+}
+.rail a {
+  position: relative;
+  display: block;
+  padding: 0.5em 0.6em 0.5em 1.25em;
+  color: var(--quiet);
+}
+.rail a:hover {
+  color: var(--cobalt);
+}
+.rail [aria-current] {
+  color: var(--ink);
+}
+.rail [aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.15em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  translate: 0 -50%;
+}
+/* A number alone says little, so it names its title when you point at it. */
+.rail [data-title]::after {
+  content: attr(data-title);
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  max-width: 26em;
+  padding: 0.55em 0.75em;
+  overflow: hidden;
+  background: var(--ground);
+  box-shadow: 0 0 0 1px var(--ink);
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  translate: 0 -50%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.rail [data-title]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rail [data-title]:hover::after {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.cover {
+  padding-block: clamp(7rem, 18svh, 12rem) clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.cover h1 {
+  grid-column: 1 / span 5;
+}
+.intro {
+  grid-column: 7 / -1;
+  max-width: 46ch;
+  padding-top: min(2vw, 36px);
+  container-type: inline-size;
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.65em;
+  margin-top: 1.3em;
+}
+.jump a,
+.back {
+  color: var(--cobalt);
+  padding-block: 0.45em;
+}
+.jump a:hover,
+.back:hover {
+  text-decoration: underline;
+}
+.jump .short {
+  display: none;
+}
+@container (max-width: 24em) {
+  .jump .invitation {
+    display: none;
+  }
+  .jump .short {
+    display: inline;
+  }
+}
+main > section:not(.cover),
+.essay {
+  padding-block: var(--section);
+  scroll-margin-top: 0;
+}
+.work {
+  align-items: start;
+}
+/* The title holds still while the projects pass, the way an essay's does. */
+.work-head {
+  grid-column: 1 / span 5;
+  position: sticky;
+  top: var(--pin);
+}
+.writing h2 {
+  grid-column: 1 / span 5;
+}
+.writing .side {
+  grid-column: 1 / span 4;
+  margin-top: 1.4em;
+}
+.writing {
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+.contents {
+  grid-column: 7 / -1;
+  grid-row: 1 / span 2;
+  list-style: none;
+  padding-top: 1.2em;
+}
+.contents,
+.contents li,
+.contents a {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.contents li,
+.contents a {
+  grid-column: 1 / -1;
+}
+.contents li + li {
+  margin-top: 2.75em;
+}
+.contents .n {
+  font-weight: 300;
+}
+.contents .title,
+.contents .lead {
+  grid-column: 2 / -1;
+}
+/* The arrow stays on the line of the title's last word. */
+.contents .keep {
+  white-space: nowrap;
+}
+.contents .arrow {
+  display: inline-block;
+  color: var(--cobalt);
+  font-family: sans-serif;
+  font-size: 0.78em;
+}
+.contents .lead {
+  margin-top: 0.65em;
+  max-width: 42ch;
+  color: var(--ink);
+}
+/* A project is a row of the same list, with a capture of the real thing on top. */
+.projects {
+  grid-row: auto;
+  padding-top: 0;
+}
+.projects li + li {
+  margin-top: clamp(4.5rem, 8vw, 8rem);
+}
+.projects img,
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+}
+.projects img {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1.3em;
+  object-fit: cover;
+  object-position: top;
+}
+.essay {
+  align-items: start;
+  /* A jump lands with the title already at its pinned height. */
+  scroll-margin-top: calc(var(--pin) - var(--section));
+}
+.essay-head {
+  grid-column: 1 / span 5;
+  position: sticky;
+  top: var(--pin);
+}
+.number {
+  font-size: min(10vw, 176px);
+  font-weight: 300;
+  line-height: 0.74;
+  letter-spacing: -0.045em;
+  margin-left: -0.03em;
+}
+.essay .title {
+  text-wrap: balance;
+}
+.number + .title {
+  margin-top: 0.62em;
+}
+.meta {
+  margin-top: 1.05em;
+  font-size: var(--small);
+}
+.projects .meta {
+  grid-column: 2 / -1;
+  margin-top: 0.8em;
+  color: var(--quiet);
+}
+.progress {
+  display: none;
+  height: 2px;
+  margin-top: 1.5em;
+  background: var(--red);
+  transform-origin: left;
+}
+.prose {
+  grid-column: 7 / -1;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+/* When an essay runs out, one line leads back to the list. */
+.prose .after {
+  margin-top: 2.8em;
+  font-size: var(--small);
+}
+.prose p + p {
+  margin-top: 0.9em;
+}
+.prose :is(h4, h5, h6) {
+  margin: 2.5em 0 0.4em;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.28;
+}
+.prose a,
+.text a {
+  color: var(--cobalt);
+  text-decoration: underline;
+}
+.after a {
+  display: inline-block;
+  padding-block: 0.45em;
+  text-decoration: none;
+}
+.after a:hover {
+  text-decoration: underline;
+}
+.prose em {
+  font-synthesis: style;
+}
+.prose :is(ul, ol) {
+  margin-block: 0.9em;
+  padding-left: 1.3em;
+}
+.prose ul {
+  list-style: "–  ";
+}
+.prose li + li {
+  margin-top: 0.3em;
+}
+/* Quotes step in by one column of the page grid. */
+.prose blockquote {
+  margin: 1.9em 0;
+  padding-left: calc((100% - 5 * var(--gutter)) / 6 + var(--gutter));
+}
+.prose figure {
+  margin-block: 1.9em;
+  width: calc((100% - var(--gutter)) / 2);
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.prose figcaption {
+  display: block;
+  margin-top: 0.5em;
+}
+/* The CMS draws code blocks and tables its own way. The id outranks its
+   styles and puts both back on the sheet: paper for code, rules for tables. */
+#content :is(.prose, .text) code {
+  font:
+    0.84em / 1.5 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  color: inherit;
+}
+#content .prose pre {
+  padding: 1em 1.15em;
+  border-radius: 0;
+  background: var(--paper);
+  overflow-wrap: normal;
+}
+#content .prose pre code {
+  font-size: 0.76em;
+}
+#content .prose table {
+  font-size: 0.82em;
+  line-height: 1.3;
+  overflow-wrap: normal;
+}
+#content .prose tr {
+  background: none;
+}
+#content .prose :is(th, td) {
+  padding: 0.6em 1.1em 0.6em 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+}
+#content .prose th {
+  border-bottom-color: var(--ink);
+  font-weight: 700;
+}
+
+/* A page of its own: the thesis, the two small pages and the one for a wrong address. */
+.essay.page {
+  /* Tall enough that the footer always starts below the fold. */
+  min-height: 100svh;
+  align-content: start;
+  padding-top: clamp(7rem, 18svh, 12rem);
+}
+.home {
+  display: inline-block;
+  margin-bottom: 2.4em;
+  padding-block: 0.45em;
+  color: var(--cobalt);
+  font-size: var(--small);
+}
+.home:hover,
+.toc a:hover,
+.elsewhere a:hover,
+.small-print a:hover,
+.aside a:hover {
+  text-decoration: underline;
+}
+.title.display {
+  font-size: min(10vw, 176px);
+  font-weight: 365;
+  line-height: 0.96;
+}
+/* On a long page the title scrolls away and the chapter list stays. */
+.essay-head:has(.pinned) {
+  position: static;
+  align-self: stretch;
+}
+.pinned {
+  position: sticky;
+  top: var(--pin);
+  margin-top: 1.9em;
+}
+.title.display + .meta {
+  margin-top: 1.7em;
+}
+/* The red rule measures a long read. A short page has nothing to measure. */
+.page .essay-head > .progress {
+  display: none;
+}
+.toc {
+  font-size: var(--small);
+  line-height: 1.3;
+}
+.toc ol {
+  list-style: none;
+  counter-reset: chapter;
+}
+.toc a {
+  display: flex;
+  padding-block: 0.3em;
+  counter-increment: chapter;
+}
+.toc a::before {
+  content: counter(chapter, decimal-leading-zero);
+  flex: 0 0 2.6em;
+  color: var(--cobalt);
+}
+.toc [aria-current] {
+  font-weight: 700;
+}
+.page .prose h2 {
+  margin: 3.2em 0 0.7em;
+  font-size: clamp(1.45rem, 2.3vw, 2.2rem);
+  font-weight: 425;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  scroll-margin-top: var(--pin);
+}
+.page .prose h3 {
+  margin: 2.6em 0 0.5em;
+  font: 700 1.12em / 1.25 var(--reading);
+  letter-spacing: 0;
+}
+.page .prose h4 {
+  margin-top: 2em;
+}
+.page .prose > :first-child {
+  margin-top: 0;
+}
+/* A case study. The head sets out what it is, a few facts hang beside the
+   opening paragraph, and the chapters follow with pictures between the text. */
+.study-head {
+  align-items: start;
+  padding-top: clamp(7rem, 18svh, 12rem);
+}
+.study-head > * {
+  grid-column: 1 / -1;
+}
+.study-head .home {
+  justify-self: start;
+}
+.study-head .lead {
+  grid-column: 1 / span 6;
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+  font-size: 1.24em;
+  line-height: 1.3;
+}
+.facts {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 8 / -1;
+  margin: clamp(2.5rem, 5vw, 5rem) 0 0;
+  font-size: var(--small);
+  line-height: 1.35;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  padding-block: 0.62em;
+  border-top: 1px solid var(--rule);
+}
+.facts div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.facts dt {
+  grid-column: span 2;
+  color: var(--quiet);
+}
+.facts dd {
+  grid-column: span 3;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.facts a {
+  color: var(--cobalt);
+}
+.facts a:hover {
+  text-decoration: underline;
+}
+.study-cover {
+  padding-top: clamp(3rem, 6vw, 6rem);
+}
+.study-cover .shot {
+  grid-column: 1 / -1;
+}
+.chapter {
+  align-items: start;
+  padding-top: var(--section);
+  /* A jump lands with the chapter's title at the height an essay's is pinned. */
+  scroll-margin-top: calc(var(--pin) - var(--section));
+}
+.heading {
+  grid-column: 1 / span 5;
+  font-size: clamp(1.55rem, 3.2vw, 3.1rem);
+  font-weight: 425;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.heading .n {
+  display: block;
+  margin-bottom: 1em;
+  font: 400 var(--small) / 1 var(--reading);
+  letter-spacing: 0;
+  color: var(--cobalt);
+}
+.chapter .text {
+  grid-column: 7 / -1;
+  line-height: 1.45;
+}
+.chapter .text + .text {
+  margin-top: 0.9em;
+}
+.chapter em {
+  font-synthesis: style;
+}
+/* Pictures step out of the text column. A window runs from the left edge
+   with its caption in the last three columns; a phone stands in the text
+   column with its caption beside it. */
+.chapter > .shot,
+.shots {
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  margin-block: clamp(2.2rem, 4.5vw, 4.5rem);
+}
+.chapter > .shot:last-child,
+.shots:last-child {
+  margin-bottom: 0;
+}
+.chapter > .wide {
+  grid-column: 1 / -1;
+}
+.chapter > .wide img {
+  grid-column: 1 / span 9;
+}
+.chapter > .wide figcaption {
+  grid-column: 10 / -1;
+  margin: 0;
+}
+.chapter > .tall,
+.shots {
+  grid-column: 7 / -1;
+}
+.shots:has(> :nth-child(3)) {
+  grid-column: 4 / -1;
+}
+.chapter > .tall img,
+.shots .shot {
+  grid-column: span 3;
+}
+.chapter > .tall figcaption {
+  grid-column: span 3;
+  margin: 0;
+}
+.shots {
+  align-items: start;
+  row-gap: 2rem;
+}
+.onward {
+  padding-top: var(--space);
+}
+.onward a {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: start;
+  gap: 0.9em;
+}
+.onward .label {
+  font-size: var(--small);
+  color: var(--cobalt);
+}
+.onward a:hover .label {
+  text-decoration: underline;
+}
+.onward .name {
+  font: 365 min(6.6vw, 116px) / 0.96 var(--display);
+  letter-spacing: -0.034em;
+}
+.onward .arrow {
+  display: inline-block;
+  color: var(--cobalt);
+  font-family: sans-serif;
+  font-size: 0.7em;
+}
+footer {
+  align-items: baseline;
+  padding-block: calc(var(--space) * 0.68) clamp(2.5rem, 7vh, 5rem);
+}
+.invite {
+  grid-column: 1 / span 5;
+  margin-bottom: 1.6em;
+}
+.mail {
+  grid-column: 1 / span 9;
+  font-size: min(7.7vw, 136px);
+  color: var(--cobalt);
+}
+.mail:hover {
+  color: var(--ink);
+}
+footer .back {
+  grid-column: 10 / -1;
+  text-align: right;
+}
+.elsewhere,
+.small-print {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.65em;
+  margin-top: clamp(3.5rem, 9vh, 7rem);
+  list-style: none;
+  font-size: var(--small);
+}
+.elsewhere {
+  grid-column: 1 / span 6;
+}
+.small-print {
+  grid-column: 7 / -1;
+  justify-content: flex-end;
+}
+:is(.elsewhere, .small-print) > * {
+  padding-block: 0.6em;
+}
+:is(.elsewhere, .small-print, .aside) a {
+  color: var(--cobalt);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  background: var(--ground);
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+}
+dialog::backdrop {
+  background: var(--ground);
+}
+/* The menu is its own white sheet, so the page stays visible until it has arrived. */
+#menu::backdrop {
+  background: transparent;
+}
+.close {
+  position: absolute;
+  right: 1.7vw;
+  top: 2vw;
+  width: 48px;
+  height: 48px;
+  line-height: 1;
+  font-size: 2.2rem;
+}
+.menu-grid {
+  padding-block: 14vh 3rem;
+  align-items: start;
+  row-gap: 3rem;
+}
+.menu-grid nav {
+  grid-column: 1 / span 7;
+  display: grid;
+  justify-items: start;
+  font: 370 min(5.5vw, 98px) / 1.15 var(--display);
+  letter-spacing: -0.04em;
+}
+.aside {
+  grid-column: 9 / -1;
+  padding-top: 1.1em;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.aside a {
+  display: inline-block;
+  padding-block: 0.42em;
+}
+.aside .apart {
+  margin-top: 1.5em;
+}
+.menu-grid nav a {
+  position: relative;
+}
+/* A red dot marks the chapter you are reading, as in the reference menu. */
+.menu-grid nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.22em);
+  width: 0.15em;
+  height: 0.15em;
+  min-width: 9px;
+  min-height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+  translate: 0 -30%;
+}
+.chapters {
+  list-style: none;
+  margin-block: 0.5rem 0.9rem;
+  font: 400 var(--small) / 1.3 var(--reading);
+  letter-spacing: 0;
+}
+.menu-grid .chapters a {
+  display: flex;
+  padding-block: 0.34em;
+}
+.chapters span {
+  flex: 0 0 2.6em;
+  color: var(--cobalt);
+}
+.menu-grid .chapters a[aria-current]::before {
+  translate: 0 -50%;
+}
+@media (max-width: 1120px) {
+  .tools svg {
+    width: 30px;
+  }
+  .aside {
+    grid-column: 8 / -1;
+  }
+  .study-head .lead {
+    grid-column: 1 / span 5;
+  }
+  .facts {
+    grid-column: 7 / -1;
+  }
+  .facts dd {
+    grid-column: span 4;
+  }
+}
+@media (max-width: 850px) {
+  :root {
+    --columns: 6;
+    --gutter: 14px;
+    --width: calc(100% - 72px);
+  }
+  .guides i:nth-child(n + 7) {
+    display: none;
+  }
+  /* The margin is gone, so the furniture becomes a bar across the top. The
+     list in the margin turns into a stepper: back, where you are, onward. */
+  .tools {
+    position: sticky;
+    inset: 0 0 auto;
+    align-items: center;
+    padding: 8px 26px;
+    background: var(--ground);
+  }
+  .rail {
+    display: none;
+  }
+  .switches {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .tools button {
+    width: 42px;
+  }
+  .stepper {
+    display: flex;
+  }
+  .stepper button {
+    width: 34px;
+    font-family: sans-serif;
+  }
+  .stepper .where {
+    width: auto;
+    min-width: 3.4em;
+    padding-inline: 0.3em;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .stepper :disabled {
+    opacity: 0.35;
+  }
+  /* A red rule under the bar measures the piece you are reading. */
+  .reading {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .cover {
+    padding-block: 7vh 6vh;
+    row-gap: 2rem;
+  }
+  .cover h1 {
+    grid-column: 1 / -1;
+  }
+  .intro {
+    grid-column: 1 / span 5;
+    max-width: 48ch;
+    padding-top: 0;
+  }
+  h1 {
+    font-size: min(27vw, 185px);
+  }
+  h2 {
+    font-size: 16vw;
+  }
+  .work-head,
+  .writing h2,
+  .essay-head,
+  .heading {
+    grid-column: 1 / -1;
+  }
+  .work-head {
+    position: static;
+  }
+  .prose,
+  .chapter .text {
+    grid-column: 2 / -1;
+    max-width: 62ch;
+  }
+  .essay,
+  .chapter {
+    row-gap: 2.6rem;
+    scroll-margin-top: calc(62px - var(--section) + 2rem);
+  }
+  .chapter {
+    row-gap: 0;
+  }
+  .heading {
+    margin-bottom: 2rem;
+  }
+  .essay-head {
+    position: static;
+  }
+  /* The rule measures progress against a pinned title. Here the title scrolls away. */
+  .essay .progress {
+    display: none;
+  }
+  .number {
+    font-size: 26vw;
+  }
+  .essay .title,
+  .contents .title,
+  .contents .n,
+  .heading {
+    font-size: clamp(1.55rem, 6vw, 2.6rem);
+  }
+  .title.display {
+    font-size: 16vw;
+  }
+  .essay.page,
+  .study-head {
+    padding-top: 7vh;
+  }
+  .home {
+    margin-bottom: 1.6em;
+  }
+  .writing .side {
+    grid-column: 1 / span 5;
+  }
+  .contents {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding-top: 3em;
+  }
+  .study-head .lead,
+  .facts {
+    grid-column: 1 / -1;
+  }
+  .chapter > .wide img,
+  .chapter > .wide figcaption {
+    grid-column: 1 / -1;
+  }
+  .chapter > .wide figcaption,
+  .chapter > .tall figcaption {
+    margin-top: 0.7em;
+  }
+  .chapter > .tall {
+    grid-column: 2 / -1;
+  }
+  .chapter > .tall figcaption {
+    grid-column: span 2;
+    align-self: end;
+  }
+  .shots,
+  .shots:has(> :nth-child(3)) {
+    grid-column: 1 / -1;
+  }
+  .shots:has(> :nth-child(3)) .shot {
+    grid-column: span 2;
+  }
+  .onward .name {
+    font-size: 11vw;
+  }
+  .invite,
+  .mail,
+  footer .back,
+  .elsewhere,
+  .small-print {
+    grid-column: 1 / -1;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .mail {
+    font-size: 12vw;
+  }
+  .elsewhere {
+    margin-top: 2.6rem;
+  }
+  .small-print {
+    margin-top: 0;
+  }
+  footer .back {
+    order: 1;
+    margin-top: 1.6rem;
+  }
+  .menu-grid nav,
+  .aside {
+    grid-column: 1 / -1;
+  }
+  .aside {
+    padding-top: 0;
+  }
+  .menu-grid nav {
+    font-size: clamp(2.25rem, 10vw, 4rem);
+    line-height: 1.16;
+  }
+  .menu-grid {
+    padding-top: 10vh;
+    row-gap: 1.6rem;
+  }
+  .close {
+    right: 1rem;
+    top: 0.5rem;
+  }
+  :is(main > section, footer)[id] {
+    scroll-margin-top: 62px;
+  }
+}
+@media (max-width: 560px) {
+  :root {
+    --columns: 4;
+    --gutter: 11px;
+    --width: calc(100% - 44px);
+  }
+  .guides i:nth-child(n + 5) {
+    display: none;
+  }
+  .tools {
+    padding: 8px 12px;
+  }
+  .switches {
+    gap: 4px;
+  }
+  .tools svg {
+    width: 27px;
+  }
+  .intro,
+  .prose,
+  .chapter .text,
+  .writing .side,
+  .chapter > .tall {
+    grid-column: 1 / -1;
+  }
+  .chapter > .tall figcaption {
+    grid-column: 1 / -1;
+    align-self: start;
+  }
+  .shots .shot,
+  .shots:has(> :nth-child(3)) .shot {
+    grid-column: span 2;
+  }
+  .cover {
+    padding-block: 6vh 3vh;
+    row-gap: 2.1rem;
+  }
+  .jump {
+    font-size: 0.95em;
+    column-gap: 1.2em;
+    margin-top: 1em;
+  }
+  h1 {
+    font-size: 34vw;
+  }
+}
+@media (max-width: 374px) {
+  .tools {
+    padding-inline: 6px;
+  }
+  .tools a,
+  .tools button {
+    width: 32px;
+  }
+  .stepper .where {
+    width: auto;
+  }
+  .switches {
+    gap: 1px;
+  }
+}

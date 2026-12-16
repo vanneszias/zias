@@ -1,0 +1,25 @@
+---
+import type { Shot } from "../work/types";
+
+// One capture of the real thing, with its line of explanation.
+interface Props {
+  shot: Shot;
+  en: boolean;
+  /** The first picture on a page loads with it. The rest wait their turn. */
+  first?: boolean;
+}
+const { shot, en, first } = Astro.props;
+const caption = shot.caption && (en ? shot.caption.en : shot.caption.nl);
+---
+<figure class:list={["shot", shot.shape]}>
+  <img
+    src={shot.image.src}
+    width={shot.image.width}
+    height={shot.image.height}
+    alt={en ? shot.alt.en : shot.alt.nl}
+    loading={first ? "eager" : "lazy"}
+    fetchpriority={first ? "high" : undefined}
+    decoding="async"
+  />
+  {caption && <figcaption set:html={caption} />}
+</figure>

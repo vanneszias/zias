@@ -1,0 +1,90 @@
+---
+import { link, words } from "../copy";
+import jost from "../fonts/jost.woff2?url";
+import standard from "../fonts/standard-book.woff2?url";
+import type { Work } from "../work";
+import Foot from "./Foot.astro";
+import type { Stop } from "./Studio.astro";
+import Studio from "./Studio.astro";
+import "../styles/layout.css";
+import "../styles/motion.css";
+
+// The page around every page: head, column lines, menu and footer.
+interface Props {
+  en: boolean;
+  work: Work;
+  /** This page's path under the site, empty on the homepage. */
+  path?: string;
+  title?: string;
+  description?: string;
+  chapters: { id: string; number: string; title: string }[];
+  /** The places a reader can step between on this page, in order. */
+  stops?: Stop[];
+  /** A page with a chapter list of its own leaves the margin empty. */
+  rail?: boolean;
+  /** A page that search engines should leave alone, like the one for a wrong address. */
+  hidden?: boolean;
+}
+const { en, path = "", work, chapters, stops, rail, hidden } = Astro.props;
+const copy = words(en);
+const title = Astro.props.title
+  ? `${Astro.props.title} · zias`
+  : copy.meta.title;
+const description = Astro.props.description || copy.meta.description;
+// Addresses in the head are complete, and always those of the live site.
+const absolute = (address: string) =>
+  new URL(address, Astro.site ?? Astro.url).href;
+// The palette in sixteen pixels: cobalt, vermilion and a black strip under them.
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#123fca" d="M0 0h16v24H0z"/><path fill="#f53621" d="M16 0h16v24H16z"/><path fill="#101011" d="M0 24h32v8H0z"/></svg>`;
+---
+<!doctype html>
+<html lang={en ? "en" : "nl"} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" data-own="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101011" data-own="#101011" media="(prefers-color-scheme: dark)" />
+    {hidden ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={absolute(link(en, path))} />
+        <link rel="alternate" hreflang="nl" href={absolute(link(false, path))} />
+        <link rel="alternate" hreflang="en" href={absolute(link(true, path))} />
+        <link rel="alternate" hreflang="x-default" href={absolute(link(false, path))} />
+        <meta property="og:url" content={absolute(link(en, path))} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="zias" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={en ? "en_GB" : "nl_BE"} />
+    <meta property="og:image" content={absolute("/og.png")} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={`data:image/svg+xml,${encodeURIComponent(icon)}`} />
+    <link rel="alternate" type="application/rss+xml" title="zias" href="/rss.xml" />
+    <link rel="preload" as="font" type="font/woff2" href={jost} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={standard} crossorigin />
+    <script is:inline>
+      // Before the first paint, so neither the column lines nor the colours flash.
+      try {
+        if (localStorage.getItem("lines") === "off") document.documentElement.dataset.lines = "off";
+        const theme = localStorage.getItem("theme");
+        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+      } catch { /* The lines are drawn and the colours follow the device. */ }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">{copy.skip}</a>
+    <Studio {en} {path} {chapters} {work} {stops} {rail} />
+    <main id="content">
+      <slot />
+    </main>
+    <Foot {en} />
+  </body>
+</html>

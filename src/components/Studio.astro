@@ -1,0 +1,261 @@
+---
+import { elsewhere, link, mail, words } from "../copy";
+import type { Work } from "../work";
+
+// The fixed furniture of every page: the column lines, the two language
+// links, the switches for the lines and for dark, the menu, and the list in
+// the margin that says where you are.
+export interface Stop {
+  id: string;
+  /** What the margin shows: a section's name or a chapter's number. */
+  label: string;
+  /** The full title behind a number. */
+  title?: string;
+}
+interface Props {
+  en: boolean;
+  /** This page's path under the site, empty on the homepage. */
+  path?: string;
+  chapters: { id: string; number: string; title: string }[];
+  work: Work;
+  /** The places a reader can step between on this page, in order. */
+  stops?: Stop[];
+  /** A page with a chapter list of its own leaves the margin empty. */
+  rail?: boolean;
+}
+const { en, path = "", chapters, work, stops = [], rail = true } = Astro.props;
+const copy = words(en);
+// On the homepage the menu jumps within the page. Elsewhere it leads back to it.
+const to = (hash: string) => (path ? link(en, "", hash) : hash);
+// Top-level entries are drawn large, the lists in between at reading size.
+const places = [
+  { href: to("#top"), label: "zias" },
+  {
+    href: to("#werk"),
+    label: copy.work.title,
+    list: work.map((study) => ({
+      href: link(en, study.path),
+      number: study.number,
+      label: study.name,
+      lang: study.lang,
+      current: path === study.path,
+    })),
+  },
+  {
+    href: to("#teksten"),
+    label: copy.writing.title,
+    list: chapters.map((chapter) => ({
+      href: to(`#${chapter.id}`),
+      number: chapter.number,
+      label: chapter.title,
+      lang: "en",
+      current: false,
+    })),
+  },
+  { href: "#contact", label: copy.contact.title },
+];
+let order = 0;
+---
+<div class="sheet guides" aria-hidden="true">
+  {Array.from({ length: 12 }, (_, i) => <i style={`--i:${i}`}></i>)}
+</div>
+<header class="tools">
+  <nav aria-label={copy.tools.language}>
+    <a href={link(false, path)} lang="nl" hreflang="nl" aria-current={!en ? "page" : undefined}>NL</a>
+    <a href={link(true, path)} lang="en" hreflang="en" aria-current={en ? "page" : undefined}>EN</a>
+  </nav>
+  {stops.length > 1 && (
+    <div class="stepper">
+      <button type="button" data-step="-1" aria-label={copy.tools.previous} disabled><span aria-hidden="true">↑</span></button>
+      <button class="where" type="button" aria-haspopup="dialog" aria-controls="menu">
+        <span class="unseen">{copy.tools.here}: </span><span data-here>{stops[0].label}</span>
+      </button>
+      <button type="button" data-step="1" aria-label={copy.tools.next}><span aria-hidden="true">↓</span></button>
+    </div>
+  )}
+  <div class="switches">
+    <button class="theme-toggle" type="button" aria-label={copy.tools.theme} title={copy.tools.theme} aria-pressed="false">
+      <svg viewBox="0 0 48 36" aria-hidden="true"><circle cx="24" cy="18" r="12.5"/><path class="half" d="M24 5.5a12.5 12.5 0 0 1 0 25z"/></svg>
+    </button>
+    <button class="grid-toggle" type="button" aria-label={copy.tools.lines} title={copy.tools.lines} aria-pressed="true">
+      <svg viewBox="0 0 48 36" aria-hidden="true">
+        <path d="M1 18Q24 38 47 18"/>
+        <path class="lashes" d="M5 21l-4 3m9 0-5 5m10-3-4 6m10-4-1 6m7-6 1 6m5-8 4 6m1-8 5 5m0-8 4 3"/>
+        <g class="pupil"><path d="M1 18Q24 -2 47 18"/><circle cx="24" cy="18" r="6"/></g>
+      </svg>
+    </button>
+    <button class="menu-button" aria-label={copy.tools.menu} aria-haspopup="dialog" type="button" aria-controls="menu">
+      <svg viewBox="0 0 48 36" aria-hidden="true"><path d="M3 4H45M3 18H45M3 32H45"/></svg>
+    </button>
+  </div>
+  <i class="reading" aria-hidden="true"></i>
+</header>
+{stops.length > 1 && (
+  <nav class:list={["rail", { away: !rail }]} aria-label={copy.tools.here}>
+    <ol>
+      {stops.map((stop) => (
+        <li>
+          <a href={`#${stop.id}`} data-title={stop.title} aria-label={stop.title && `${stop.label} ${stop.title}`}>{stop.label}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+<dialog id="menu" aria-label={copy.tools.menu}>
+  <form method="dialog"><button class="close" aria-label={copy.tools.close}>×</button></form>
+  <div class="sheet menu-grid">
+    <nav aria-label={copy.tools.contents}>
+      {places.map((place) => (
+        <>
+          <a href={place.href} style={`--i:${order++}`}>{place.label}</a>
+          {place.list && place.list.length > 0 && (
+            <ol class="chapters">
+              {place.list.map((item) => (
+                <li style={`--i:${order++}`}>
+                  <a href={item.href} lang={item.lang} aria-current={item.current ? "page" : undefined}><span aria-hidden="true">{item.number}</span>{item.label}</a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </>
+      ))}
+    </nav>
+    <ul class="aside" aria-label={copy.tools.elsewhere}>
+      <li><a href={`mailto:${mail}`}>{mail}</a></li>
+      {elsewhere.map((place) => (
+        <li><a href={place.href} rel="me noopener" lang="en">{place.label} <span aria-hidden="true">↗</span></a></li>
+      ))}
+      <li class="apart"><a href={link(en, "/privacy")}>{copy.contact.privacy}</a></li>
+      <li><a href={link(en, "/imprint")}>{copy.contact.imprint}</a></li>
+    </ul>
+  </div>
+</dialog>
+<script>
+  const root = document.documentElement;
+  const menu = document.querySelector<HTMLDialogElement>("#menu")!;
+  const remember = (key: string, value: string | null) => {
+    try {
+      if (value) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+    } catch {
+      /* Without storage the choice simply lasts until the next page. */
+    }
+  };
+
+  // The column lines. The inline script in the head has already restored the choice.
+  const eye = document.querySelector<HTMLButtonElement>(".grid-toggle")!;
+  function lines(on: boolean) {
+    eye.setAttribute("aria-pressed", String(on));
+    root.dataset.lines = on ? "on" : "off";
+  }
+  lines(root.dataset.lines !== "off");
+  eye.addEventListener("click", () => {
+    const on = eye.getAttribute("aria-pressed") !== "true";
+    lines(on);
+    remember("lines", on ? "on" : "off");
+  });
+
+  // Light and dark. The page follows the device until you choose, and goes
+  // back to following it when your choice is what the device wants anyway.
+  const lamp = document.querySelector<HTMLButtonElement>(".theme-toggle")!;
+  const device = window.matchMedia("(prefers-color-scheme: dark)");
+  const dark = () => (root.dataset.theme ? root.dataset.theme === "dark" : device.matches);
+  function tint() {
+    lamp.setAttribute("aria-pressed", String(dark()));
+    const chosen = root.dataset.theme && (dark() ? "#101011" : "#ffffff");
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+      meta.content = chosen || meta.dataset.own || meta.content;
+    });
+  }
+  lamp.addEventListener("click", () => {
+    const next = dark() ? "light" : "dark";
+    if (next === (device.matches ? "dark" : "light")) {
+      delete root.dataset.theme;
+      remember("theme", null);
+    } else {
+      root.dataset.theme = next;
+      remember("theme", next);
+    }
+    tint();
+  });
+  device.addEventListener("change", tint);
+  tint();
+
+  document.querySelector(".menu-button")!.addEventListener("click", () => menu.showModal());
+  document.querySelector(".where")?.addEventListener("click", () => menu.showModal());
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.close()));
+
+  // Where the reader is. The margin list, the menu and the stepper in the
+  // phone header all follow the same answer.
+  const stops = [...document.querySelectorAll<HTMLAnchorElement>(".rail a")];
+  const targets = stops.map((a) => document.getElementById(a.hash.slice(1)));
+  const places = new Map<string, HTMLAnchorElement>();
+  menu.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]').forEach((a) => places.set(a.hash.slice(1), a));
+  const label = document.querySelector<HTMLElement>("[data-here]");
+  const steps = [...document.querySelectorAll<HTMLButtonElement>("[data-step]")];
+  const reading = document.querySelector<HTMLElement>(".reading")!;
+  let at = -1;
+  let queued = false;
+
+  function locate() {
+    queued = false;
+    const line = window.innerHeight * 0.4;
+    let now = 0;
+    targets.forEach((target, i) => {
+      if (target && target.getBoundingClientRect().top < line) now = i;
+    });
+    // The footer is too short to ever reach the line.
+    if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) now = targets.length - 1;
+
+    // How far through a long stop, for the rule under the phone header.
+    const box = now > 0 ? targets[now]?.getBoundingClientRect() : undefined;
+    const run = box ? box.height - window.innerHeight + 62 : 0;
+    const read = box && run > window.innerHeight / 2 ? Math.min(Math.max((62 - box.top) / run, 0), 1) : 0;
+    reading.style.transform = `scaleX(${read.toFixed(4)})`;
+
+    if (now === at) return;
+    at = now;
+    const here = stops[at]?.hash.slice(1);
+    stops.forEach((a, i) => {
+      if (i === at) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+    places.forEach((a, id) => {
+      if (id === here) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+    if (label && stops[at]) label.textContent = stops[at].textContent;
+    steps.forEach((step) => {
+      step.disabled = !targets[at + Number(step.dataset.step)];
+    });
+  }
+  if (stops.length) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!queued) window.requestAnimationFrame(locate);
+        queued = true;
+      },
+      { passive: true },
+    );
+    window.addEventListener("resize", locate);
+    locate();
+  }
+  steps.forEach((step) =>
+    step.addEventListener("click", () => {
+      const next = at + Number(step.dataset.step);
+      const target = targets[next];
+      if (!target) return;
+      if (next === 0) window.scrollTo({ top: 0 });
+      else target.scrollIntoView();
+      history.replaceState(null, "", next === 0 ? location.pathname + location.search : `#${target.id}`);
+    }),
+  );
+
+  // Switching language keeps your place on the page.
+  document.querySelectorAll<HTMLAnchorElement>(".tools nav a").forEach((a) =>
+    a.addEventListener("click", () => {
+      if (at > 0 && stops[at]) a.hash = stops[at].hash;
+    }),
+  );
+</script>

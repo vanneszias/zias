@@ -1,0 +1,347 @@
+/*
+ * Motion for the Swiss pages, after swissgrid.posterhouse.org.
+ *
+ * The reference ties almost everything to the scroll position, and follows a
+ * small grammar that this file keeps:
+ *
+ *   display type   slides sideways out from behind the edge of the sheet
+ *   text columns   rise into place
+ *   pictures       are wiped open or panned
+ *   one column     stays pinned while its neighbour scrolls
+ *
+ * Loading plays once on a clock. Everything after that is scrubbed by the
+ * scrollbar, so it runs backwards when you scroll back up. Without support
+ * for scroll timelines, or with reduced motion, the page is simply static.
+ */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* easeOutCubic. GSAP calls it power2.out, the curve the reference scrubs with. */
+  --ease-scrub: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(120%);
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes from-left {
+  from {
+    translate: -105% 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 6rem;
+  }
+}
+@keyframes leave-left {
+  to {
+    translate: -102% 0;
+  }
+}
+@keyframes hand-off {
+  to {
+    opacity: 0;
+    translate: 0 -35%;
+  }
+}
+@keyframes read {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Loading. The column lines draw down the sheet from left to right, the
+     name rises onto its baseline and the introduction follows. */
+  .guides i {
+    transition: transform 900ms var(--ease-out) calc(var(--i) * 35ms);
+  }
+  @starting-style {
+    .guides i {
+      transform: scaleY(0);
+    }
+  }
+  /* Putting the lines away is quicker than drawing them. */
+  :root[data-lines="off"] .guides i {
+    transition-duration: 280ms;
+    transition-delay: 0s;
+  }
+  /* The name's box is a window. Type rises into it from below, and later
+     leaves it sideways, behind the first column line. */
+  .cover h1 {
+    clip-path: inset(-0.35em -0.2em 0 0);
+  }
+  .cover h1 span {
+    display: block;
+    animation: rise 1000ms var(--ease-out) both;
+  }
+  .intro p,
+  .jump {
+    animation: lift 800ms var(--ease-out) both;
+  }
+  .intro p:nth-of-type(1) {
+    animation-delay: 200ms;
+  }
+  .intro p:nth-of-type(2) {
+    animation-delay: 270ms;
+  }
+  .jump {
+    animation-delay: 340ms;
+  }
+  .tools,
+  .rail {
+    animation: fade 700ms ease 400ms both;
+  }
+  /* A title in the margin list fades in beside its number. */
+  .rail [data-title]::after {
+    transition:
+      opacity 150ms ease,
+      visibility 150ms;
+  }
+
+  /* The menu arrives as a second sheet from the right, like the reference's. */
+  #menu {
+    box-shadow: -1px 0 var(--ink);
+    translate: 100% 0;
+    transition:
+      translate 300ms var(--ease-drawer),
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+  #menu[open] {
+    translate: 0 0;
+    transition-duration: 420ms;
+  }
+  #menu nav > a,
+  #menu .chapters li {
+    transition:
+      opacity 400ms var(--ease-out),
+      translate 500ms var(--ease-out);
+    transition-delay: calc(120ms + var(--i) * 35ms);
+  }
+  @starting-style {
+    #menu[open] {
+      translate: 100% 0;
+    }
+    #menu[open] nav > a,
+    #menu[open] .chapters li {
+      opacity: 0;
+      translate: 2.5rem 0;
+    }
+  }
+  .contents .arrow,
+  .onward .arrow {
+    transition: translate 160ms var(--ease-out);
+  }
+  /* The arrow leans the way the link goes: down the page, or on to another. */
+  @media (hover: hover) and (pointer: fine) {
+    .contents a:hover .arrow {
+      translate: 0 0.2em;
+    }
+    .projects a:hover .arrow,
+    .onward a:hover .arrow {
+      translate: 0.2em 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu {
+    opacity: 0;
+    transition:
+      opacity 200ms ease,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  #menu[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    #menu[open] {
+      opacity: 0;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The name leaves behind the first column line. */
+    .cover {
+      view-timeline: --cover block;
+    }
+    .cover h1 span {
+      animation:
+        rise 1000ms var(--ease-out) both,
+        leave-left linear both;
+      animation-timeline: auto, --cover;
+      animation-range:
+        normal,
+        exit 0% exit 42%;
+    }
+
+    /* The edge of the sheet works as a slot. Titles are pushed out from
+       behind it, so they never cross the controls in the margin. */
+    :is(.work, .writing, .essay, .chapter, .onward, footer) {
+      overflow-x: clip;
+      overflow-clip-margin: 6px;
+    }
+
+    /* Each of these watches its own position in the window, so a list of
+       them staggers by itself as the rows come up one after another. */
+    :is(.work, .writing) h2 {
+      animation: from-left var(--ease-scrub) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 40%;
+    }
+    :is(.side, .contents li) {
+      animation: rise-in var(--ease-scrub) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    /* The head of the work list is pinned, and a pinned box counts as in view
+       for as long as it sticks. Timed on itself its title would still be
+       sliding in three projects down, so it follows the section coming in. */
+    .work {
+      view-timeline: --work block;
+    }
+    .work .work-head {
+      animation-timeline: --work;
+      animation-range: entry 0% entry 24%;
+    }
+
+    /* In a case study a chapter's title and text rise together as it comes
+       up the page and then hold still for reading. Each picture is wiped
+       open in its turn, and the name of the next project slides in. */
+    .chapter {
+      view-timeline: --chapter block;
+    }
+    .chapter :is(.heading, .text) {
+      animation: rise-in var(--ease-scrub) both;
+      animation-timeline: --chapter;
+      animation-range: entry 0% entry 45%;
+    }
+    .chapter .shot img {
+      animation: wipe var(--ease-scrub) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    .onward .name {
+      animation: from-left var(--ease-scrub) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    /* An essay. The number comes in from the left, title and text rise, and
+       the head stays pinned while a red rule measures how far you have read.
+       As the text runs out the head lifts away and the next number arrives. */
+    .essay {
+      view-timeline: --essay block;
+    }
+    .essay .number {
+      animation: from-left var(--ease-scrub) both;
+      animation-timeline: --essay;
+      animation-range: entry 0% entry 55%;
+    }
+    .essay :is(h3, .meta) {
+      animation: rise-in var(--ease-scrub) both;
+      animation-timeline: --essay;
+      animation-range: entry 12% entry 62%;
+    }
+    .essay .meta {
+      animation-range: entry 20% entry 70%;
+    }
+    .essay-head {
+      animation: hand-off linear both;
+      animation-timeline: --essay;
+      animation-range: exit 28% exit 62%;
+    }
+    /* A head that runs the length of the page has nothing to hand over. */
+    .essay-head:has(.pinned) {
+      animation: none;
+    }
+    .progress {
+      display: block;
+      animation: read linear both;
+      animation-timeline: --essay;
+      animation-range: contain 0% contain 100%;
+    }
+
+    /* The address arrives with the last stretch of the page. */
+    footer {
+      view-timeline: --foot block;
+    }
+    .mail {
+      animation: from-left var(--ease-scrub) both;
+      animation-timeline: --foot;
+      animation-range: entry 0% entry 85%;
+    }
+    .invite {
+      animation: rise-in var(--ease-scrub) both;
+      animation-timeline: --foot;
+      animation-range: entry 0% entry 60%;
+    }
+
+    @media (min-width: 851px) {
+      .essay .prose {
+        animation: rise-in var(--ease-scrub) both;
+        animation-timeline: --essay;
+        animation-range: entry 0% entry 50%;
+      }
+    }
+  }
+}
+
+/* A page of its own is already in view when it loads, so its parts arrive on
+   the clock, one after another, instead of with the scrollbar. */
+@media (prefers-reduced-motion: no-preference) {
+  .page :is(.home, .number, .title, .meta, .toc, .prose),
+  .study-head > * {
+    animation: lift 800ms var(--ease-out) both;
+    animation-timeline: auto;
+    animation-range: normal;
+  }
+  .page .number {
+    animation-delay: 60ms;
+  }
+  :is(.page, .study-head) .title {
+    animation-delay: 120ms;
+  }
+  :is(.page, .study-head) .meta {
+    animation-delay: 180ms;
+  }
+  .page :is(.toc, .prose),
+  .study-head :is(.lead, .facts) {
+    animation-delay: 240ms;
+  }
+  /* Not held afterwards, or the clip would cut off the picture's outline. */
+  .study-cover img {
+    animation: wipe 1100ms var(--ease-out) 300ms backwards;
+  }
+}
