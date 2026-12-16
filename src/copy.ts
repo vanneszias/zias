@@ -119,7 +119,7 @@ const nl = {
           heading: "Wat er bijgehouden wordt",
           text: [
             "Ik hou geen bezoekersstatistieken bij en de site plaatst geen cookies.",
-            "Verberg je de kolomlijnen of kies je zelf voor licht of donker, dan onthoudt je browser die keuze. Ze blijft op je toestel.",
+            "Je browser onthoudt of je de kolomlijnen wil zien en of je voor licht of donker kiest. Die voorkeuren blijven op je toestel.",
             "Als je me mailt, bewaar ik je bericht zolang ik het nodig heb om je te antwoorden.",
           ],
         },
@@ -258,7 +258,7 @@ const en: typeof nl = {
           heading: "What is collected",
           text: [
             "I keep no visitor statistics, and the site sets no cookies.",
-            "If you hide the column lines or pick light or dark yourself, your browser remembers that choice. It stays on your device.",
+            "Your browser remembers whether to show the grid and whether you prefer light or dark mode. Those settings stay on your device.",
             "If you email me, I keep your message for as long as I need it to answer you.",
           ],
         },

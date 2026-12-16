@@ -1,5 +1,6 @@
 ---
 import { elsewhere, link, mail, words } from "../copy";
+import ExternalArrow from "./ExternalArrow.astro";
 
 interface Props {
   en: boolean;
@@ -14,7 +15,7 @@ const copy = words(en).contact;
   <a class="back" href="#top">{copy.top} <span aria-hidden="true">↑</span></a>
   <ul class="elsewhere">
     {elsewhere.map((place) => (
-      <li><a href={place.href} rel="me noopener" lang="en">{place.label} <span aria-hidden="true">↗</span></a></li>
+      <li><a href={place.href} rel="me noopener" lang="en">{place.label} <ExternalArrow /></a></li>
     ))}
   </ul>
   <ul class="small-print">

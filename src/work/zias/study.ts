@@ -13,8 +13,8 @@ const study: Study = {
     en: "portfolio and writing",
   },
   summary: {
-    nl: "De site die je nu leest. Ik heb de lijnen laten staan die ik gebruik om alles op zijn plaats te zetten.",
-    en: "The site you’re reading. I left the grid visible so you can see how the pages fit together.",
+    nl: "De site die je nu leest. Met het oogje bovenaan zie je hoe ik tekst en beeld op hetzelfde raster zet.",
+    en: "The site you’re reading. Tap the eye at the top to see how the words and pictures line up.",
   },
   lead: {
     nl: "Als ik ergens een goed stuk lees, ben ik benieuwd wat die persoon nog geschreven heeft. Daarom heb ik mijn teksten op de startpagina onder elkaar gezet. Aan het einde van een stuk kan je gewoon verder scrollen.",

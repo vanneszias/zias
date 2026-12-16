@@ -2,7 +2,9 @@
 
 ## Swiss Grid · Working layout
 
-The [type and layout study](typography.md) uses white `#FFFFFF` for the page and near-black `#101011` for text. Cobalt `#123FCA` identifies everything you can click. Vermilion `#F53621` marks where you are: the dot in the margin list and the rule that measures how far you have read. Paper `#F8F7F2` sits behind code. The pink column lines are part of the page. The eye in the header puts them away. Vermilion on white only reaches 3.87∶1, so keep it for marks and for type of at least 24 pixels.
+The [type and layout study](typography.md) uses white `#FFFFFF` for the page and near-black `#101011` for text. Cobalt `#123FCA` identifies everything you can click. Vermilion `#F53621` marks your place with a dot in the margin and a rule that measures how far you have read. Paper `#F8F7F2` sits behind code. Vermilion on white only reaches 3.87∶1, so keep it for marks and for type of at least 24 pixels.
+
+On a first visit the pink columns appear for one second, then the eye closes and the lines disappear. Skip this preview for readers who prefer reduced motion. The eye in the header switches the lines on and off, and the browser remembers the choice.
 
 At the width of the reference, use twelve columns with 21px gutters. The name spans columns 1–5. Leave column 6 open. The introduction and links start in column 7, aligned with the project images below. At tablet and phone sizes, stack the name and introduction on six and four columns respectively.
 

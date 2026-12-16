@@ -1,6 +1,7 @@
 ---
 import { elsewhere, link, mail, words } from "../copy";
 import type { Work } from "../work";
+import ExternalArrow from "./ExternalArrow.astro";
 
 // The fixed furniture of every page: the column lines, the two language
 // links, the switches for the lines and for dark, the menu, and the list in
@@ -77,7 +78,7 @@ let order = 0;
     <button class="theme-toggle" type="button" aria-label={copy.tools.theme} title={copy.tools.theme} aria-pressed="false">
       <svg viewBox="0 0 48 36" aria-hidden="true"><circle cx="24" cy="18" r="12.5"/><path class="half" d="M24 5.5a12.5 12.5 0 0 1 0 25z"/></svg>
     </button>
-    <button class="grid-toggle" type="button" aria-label={copy.tools.lines} title={copy.tools.lines} aria-pressed="true">
+    <button class="grid-toggle" type="button" aria-label={copy.tools.lines} title={copy.tools.lines} aria-pressed="false">
       <svg viewBox="0 0 48 36" aria-hidden="true">
         <path d="M1 18Q24 38 47 18"/>
         <path class="lashes" d="M5 21l-4 3m9 0-5 5m10-3-4 6m10-4-1 6m7-6 1 6m5-8 4 6m1-8 5 5m0-8 4 3"/>
@@ -123,7 +124,7 @@ let order = 0;
     <ul class="aside" aria-label={copy.tools.elsewhere}>
       <li><a href={`mailto:${mail}`}>{mail}</a></li>
       {elsewhere.map((place) => (
-        <li><a href={place.href} rel="me noopener" lang="en">{place.label} <span aria-hidden="true">↗</span></a></li>
+        <li><a href={place.href} rel="me noopener" lang="en">{place.label} <ExternalArrow /></a></li>
       ))}
       <li class="apart"><a href={link(en, "/privacy")}>{copy.contact.privacy}</a></li>
       <li><a href={link(en, "/imprint")}>{copy.contact.imprint}</a></li>
@@ -144,14 +145,19 @@ let order = 0;
 
   // The column lines. The inline script in the head has already restored the choice.
   const eye = document.querySelector<HTMLButtonElement>(".grid-toggle")!;
-  function lines(on: boolean) {
-    eye.setAttribute("aria-pressed", String(on));
+  function showLines(on: boolean) {
     root.dataset.lines = on ? "on" : "off";
+    eye.setAttribute("aria-pressed", String(on));
   }
-  lines(root.dataset.lines !== "off");
+  eye.setAttribute("aria-pressed", String(root.dataset.lines !== "off"));
+  if (root.dataset.lines === "preview") {
+    window.setTimeout(() => {
+      if (root.dataset.lines === "preview") showLines(false);
+    }, 1000);
+  }
   eye.addEventListener("click", () => {
-    const on = eye.getAttribute("aria-pressed") !== "true";
-    lines(on);
+    const on = root.dataset.lines === "off";
+    showLines(on);
     remember("lines", on ? "on" : "off");
   });
 

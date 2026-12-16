@@ -241,8 +241,8 @@ figcaption {
 .theme-toggle[aria-pressed="true"] svg {
   rotate: 180deg;
 }
-.grid-toggle[aria-pressed="true"] .pupil,
-.grid-toggle[aria-pressed="false"] .lashes {
+:root[data-lines="off"] .grid-toggle .pupil,
+:root:not([data-lines="off"]) .grid-toggle .lashes {
   display: none;
 }
 /* Where you are on a long page, in the left margin. Sections go by name,

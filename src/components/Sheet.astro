@@ -38,7 +38,7 @@ const absolute = (address: string) =>
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#123fca" d="M0 0h16v24H0z"/><path fill="#f53621" d="M16 0h16v24H16z"/><path fill="#101011" d="M0 24h32v8H0z"/></svg>`;
 ---
 <!doctype html>
-<html lang={en ? "en" : "nl"} id="top">
+<html lang={en ? "en" : "nl"} id="top" data-lines="off">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -71,12 +71,19 @@ const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path 
     <link rel="preload" as="font" type="font/woff2" href={jost} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={standard} crossorigin />
     <script is:inline>
-      // Before the first paint, so neither the column lines nor the colours flash.
+      // Restore preferences before first paint. Only the first visit shows the grid briefly.
       try {
-        if (localStorage.getItem("lines") === "off") document.documentElement.dataset.lines = "off";
+        const root = document.documentElement;
         const theme = localStorage.getItem("theme");
-        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
-      } catch { /* The lines are drawn and the colours follow the device. */ }
+        if (theme === "dark" || theme === "light") root.dataset.theme = theme;
+        const lines = localStorage.getItem("lines");
+        if (lines === "on") root.dataset.lines = "on";
+        else if (lines === null && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          // A link followed during the preview should also open without lines.
+          localStorage.setItem("lines", "off");
+          root.dataset.lines = "preview";
+        }
+      } catch { /* Without storage, start with a clear page. */ }
     </script>
   </head>
   <body>

@@ -1,4 +1,5 @@
 ---
+import ExternalArrow from "../../components/ExternalArrow.astro";
 import Figure from "../../components/Figure.astro";
 import Sheet from "../../components/Sheet.astro";
 import { link, words } from "../../copy";
@@ -53,7 +54,7 @@ const stops = [
         ))}
         <div>
           <dt>{copy.work.facts.where}</dt>
-          <dd><a href={study.slug === "zias" ? link(en) : study.url} rel="noopener">{study.address} <span aria-hidden="true">↗</span></a></dd>
+          <dd><a href={study.slug === "zias" ? link(en) : study.url} rel="noopener">{study.address} <ExternalArrow /></a></dd>
         </div>
       </dl>
     </header>

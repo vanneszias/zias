@@ -82,12 +82,17 @@
   .guides i {
     transition: transform 900ms var(--ease-out) calc(var(--i) * 35ms);
   }
+  /* Finish drawing all twelve columns before the one-second preview ends. */
+  :root[data-lines="preview"] .guides i {
+    transition-duration: 500ms;
+    transition-delay: calc(var(--i) * 20ms);
+  }
   @starting-style {
     .guides i {
       transform: scaleY(0);
     }
   }
-  /* Putting the lines away is quicker than drawing them. */
+  /* All columns disappear together as the eye closes. */
   :root[data-lines="off"] .guides i {
     transition-duration: 280ms;
     transition-delay: 0s;
@@ -126,8 +131,12 @@
   }
 
   /* The menu arrives as a second sheet from the right, like the reference's. */
+  @media (min-width: 851px) and (hover: hover) and (pointer: fine) {
+    #menu {
+      box-shadow: -1px 0 var(--ink);
+    }
+  }
   #menu {
-    box-shadow: -1px 0 var(--ink);
     translate: 100% 0;
     transition:
       translate 300ms var(--ease-drawer),
