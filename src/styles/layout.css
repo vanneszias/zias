@@ -1,41 +1,11 @@
-@font-face {
-  font-family: Jost;
-  src: url("../fonts/jost.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Standard;
-  src: url("../fonts/standard-book.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: Standard;
-  src: url("../fonts/standard-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
+@import "./tokens.css";
+
 :root {
-  /* Every colour is a pair: on white paper, and on the black of the ink. */
-  --ground: light-dark(#fff, #101011);
-  --ink: light-dark(#101011, #f4f3ee);
-  --cobalt: light-dark(#123fca, #6b8afd);
-  --red: light-dark(#f53621, #ff5640);
-  --paper: light-dark(#f8f7f2, #1b1b1d);
-  --guide: light-dark(rgb(255 0 145 / 65%), rgb(255 70 170 / 42%));
-  /* Rules between rows, and text that steps back. */
-  --rule: color-mix(in srgb, var(--ink) 22%, transparent);
-  --quiet: color-mix(in srgb, var(--ink) 62%, transparent);
-  --reading: Standard, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --display: Jost, sans-serif;
-  --columns: 12;
-  --gutter: clamp(14px, 1.2vw, 21px);
-  --width: min(77.5%, 1359px);
   --small: clamp(1rem, 1.1vw, 1.125rem);
   --space: clamp(7rem, 14vw, 16rem);
   --section: calc(var(--space) * 0.54);
   --pin: clamp(6rem, 15svh, 9.5rem);
-  font: 400 clamp(1.125rem, 1.44vw, 1.3125rem) / 1.28 var(--reading);
+  font: 400 clamp(1.125rem, 1.44vw, 1.3125rem) / var(--leading) var(--reading);
   color: var(--ink);
   background: var(--ground);
   font-synthesis: none;
@@ -119,9 +89,9 @@ h3,
 .contents .n,
 .mail {
   font-family: var(--display);
-  font-weight: 365;
+  font-weight: var(--display-weight);
   line-height: 0.96;
-  letter-spacing: -0.034em;
+  letter-spacing: var(--tracking);
 }
 h1 {
   font-size: min(18vw, 310px);
@@ -137,7 +107,7 @@ h3,
 .contents .n {
   font-size: clamp(1.55rem, 3.2vw, 3.1rem);
   line-height: 1.05;
-  font-weight: 425;
+  font-weight: var(--title-weight);
 }
 figure {
   min-width: 0;
@@ -610,7 +580,7 @@ main > section:not(.cover),
 }
 .title.display {
   font-size: min(10vw, 176px);
-  font-weight: 365;
+  font-weight: var(--display-weight);
   line-height: 0.96;
 }
 /* On a long page the title scrolls away and the chapter list stays. */
@@ -654,7 +624,7 @@ main > section:not(.cover),
 .page .prose h2 {
   margin: 3.2em 0 0.7em;
   font-size: clamp(1.45rem, 2.3vw, 2.2rem);
-  font-weight: 425;
+  font-weight: var(--title-weight);
   line-height: 1.05;
   letter-spacing: -0.03em;
   scroll-margin-top: var(--pin);
@@ -736,7 +706,7 @@ main > section:not(.cover),
 .heading {
   grid-column: 1 / span 5;
   font-size: clamp(1.55rem, 3.2vw, 3.1rem);
-  font-weight: 425;
+  font-weight: var(--title-weight);
   line-height: 1.05;
   text-wrap: balance;
 }
@@ -818,7 +788,7 @@ main > section:not(.cover),
 }
 .onward .name {
   font: 365 min(6.6vw, 116px) / 0.96 var(--display);
-  letter-spacing: -0.034em;
+  letter-spacing: var(--tracking);
 }
 .onward .arrow {
   display: inline-block;
@@ -972,11 +942,6 @@ dialog::backdrop {
   }
 }
 @media (max-width: 850px) {
-  :root {
-    --columns: 6;
-    --gutter: 14px;
-    --width: calc(100% - 72px);
-  }
   .guides i:nth-child(n + 7) {
     display: none;
   }
@@ -1178,11 +1143,6 @@ dialog::backdrop {
   }
 }
 @media (max-width: 560px) {
-  :root {
-    --columns: 4;
-    --gutter: 11px;
-    --width: calc(100% - 44px);
-  }
   .guides i:nth-child(n + 5) {
     display: none;
   }
