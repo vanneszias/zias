@@ -55,11 +55,6 @@
     translate: 0 6rem;
   }
 }
-@keyframes leave-left {
-  to {
-    translate: -102% 0;
-  }
-}
 @keyframes hand-off {
   to {
     opacity: 0;
@@ -200,20 +195,6 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* The name leaves behind the first column line. */
-    .cover {
-      view-timeline: --cover block;
-    }
-    .cover h1 span {
-      animation:
-        rise 1000ms var(--ease-out) both,
-        leave-left linear both;
-      animation-timeline: auto, --cover;
-      animation-range:
-        normal,
-        exit 0% exit 42%;
-    }
-
     /* The edge of the sheet works as a slot. Titles are pushed out from
        behind it, so they never cross the controls in the margin. */
     :is(.work, .writing, .essay, .chapter, .onward, footer) {
