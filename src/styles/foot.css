@@ -1,0 +1,152 @@
+/* The footer of every page: the last bit of daylight, a dark forest to write
+   on, and lights that come on. A registered name counts for the whole page, so
+   these start with "evening". */
+@property --evening-lit {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 120%;
+}
+@property --evening-reach {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --evening-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --evening-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.foot {
+  --tall: max(100svh, 34rem, min(62vw, 120svh));
+  /* How far down the string of lights hangs, in the photo as it is cut off
+     here: wider than the footer or taller. */
+  --string: max(var(--tall) * 0.56, var(--tall) * 0.4 + 10.5vw);
+  position: relative;
+  isolation: isolate;
+  grid-template-rows: var(--string) 1fr auto;
+  min-height: var(--tall);
+  margin-top: var(--space);
+  padding-bottom: var(--edge);
+}
+.foot .invite {
+  grid-row: 1;
+  align-self: end;
+  max-width: 18em;
+}
+.foot .reach {
+  grid-row: 2;
+  align-self: end;
+  padding-block: clamp(3.5rem, 7vw, 8rem) clamp(1.5rem, 3vw, 3rem);
+}
+.foot .rows {
+  grid-row: 3;
+}
+.foot .mail {
+  display: inline-block;
+  margin-top: 0.75rem;
+  margin-right: clamp(1.5rem, 3vw, 3rem);
+}
+.foot .copy {
+  min-height: 44px;
+  padding-inline: 0.25rem;
+}
+.foot .rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 3rem;
+}
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 2vw, 2.25rem);
+}
+.foot li,
+.foot li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.foot .evening {
+  /* From edge to edge, not in the columns. */
+  grid-column: auto;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  transition: --evening-reach 0.5s var(--ease);
+}
+.evening img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% 40%;
+}
+/* It gets dark into the page, above and below. */
+.evening::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(var(--ground), transparent 34%),
+    linear-gradient(transparent 76%, var(--ground));
+}
+.lights,
+.glow {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: plus-lighter;
+}
+.lights {
+  mask-image: linear-gradient(
+    90deg,
+    #000 var(--evening-lit),
+    transparent calc(var(--evening-lit) + 3%)
+  );
+}
+/* Where they are just coming on, and around the pointer. */
+.glow {
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent calc(var(--evening-lit) - 20%),
+      #000 var(--evening-lit),
+      transparent calc(var(--evening-lit) + 3%)
+    ),
+    radial-gradient(
+      circle var(--evening-reach) at var(--evening-x) var(--evening-y),
+      #000,
+      transparent
+    );
+}
+.evening[data-off] {
+  --evening-lit: -4%;
+}
+.evening[data-near] {
+  --evening-reach: clamp(12rem, 22vw, 26rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .evening:not([data-off]) {
+    transition:
+      --evening-lit 3.6s cubic-bezier(0.4, 0, 0.5, 1) 0.2s,
+      --evening-reach 0.5s var(--ease);
+  }
+}
+
+@media (max-width: 480px) {
+  .foot .rows {
+    flex-direction: column-reverse;
+  }
+  .foot li:first-child:not(:has(a)) {
+    flex-basis: 100%;
+  }
+}

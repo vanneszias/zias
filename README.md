@@ -13,8 +13,9 @@ src/
   home/         the homepage film
   work/         one folder per case study: study.ts, its film, its pictures and maybe a Try.astro, a part to use
   archive/      the photos on the archive page, in rows
+  foot/         the evening behind the footer, made from one photo by films/lights.mjs
   contact/      what the contact form checks and the email it sends, and the photo beside it
-  fonts/        Standard, with its licence
+  fonts/        Standard, and Reenie Beanie for the notes in the archive, with their licences
   copy.ts       every word of the interface in Dutch and English, and the addresses of both
   pictures.ts   finds pictures and films by name, in every size the build makes
   text.ts       small functions for text: anchors, XML, reading progress
@@ -39,7 +40,7 @@ cloudflare.config.ts   the Worker: name, domains, database, bucket, sessions
 
 The order in `src/work/index.ts` controls the homepage and next-project links. A study names its pictures by file: `image: "table"` is `table.webp` beside it. Four names are fixed: `film` (the film and its first frame), `wide` and `tall` (the picture on the homepage) and `face` (the small one in the statement there). One large webp each is enough, the build makes every size in AVIF. A study can have a `Try.astro`: a small part of the project the reader can use on the page, with its texts in both languages. The study places it, as `beside: "try"` or as a block `{ kind: "try" }`. Anything it works out lives beside it in a file with a test (`smog/search.ts`). How the films are made is in [films/README.md](films/README.md). Every post has its own page under `/writing/<slug>`; the thesis lives at `/thesis`.
 
-To add photos to the archive, run `node films/archive.mjs` on the originals (see the top of that file), then place them in a row in `src/archive/index.ts` with an alt text in both languages. Photos in a row share its width and are never cropped.
+To add photos to the archive, run `node films/archive.mjs` on the originals (see the top of that file), then place them in a row in `src/archive/index.ts` with an alt text in both languages. A row holds one photo, or two that get the same height. None is cropped. A photo can get a `note`: a few words in white pencil with an arrow to something in it. Keep those rare.
 
 Dutch is served at `/…` and English at `/en/…`. Every page is one file that speaks both, and reads the language from `Astro.locals.lang`.
 

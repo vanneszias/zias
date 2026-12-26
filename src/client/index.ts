@@ -7,5 +7,6 @@ import "./copy-mail";
 import "./films";
 import "./labels";
 import "./language";
+import "./lights";
 import "./progress";
 import "./sites";

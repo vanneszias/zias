@@ -1,13 +1,13 @@
 // Every picture of the site, by its place under src: "work/smog/sign". The
 // folder holds one large file each. The build makes the sizes a screen can
 // ask for in AVIF, and one webp for browsers without it.
-const avif = import.meta.glob<string>("./{home,work,archive}/**/*.webp", {
+const avif = import.meta.glob<string>("./{home,work,archive,foot}/**/*.webp", {
   eager: true,
   import: "default",
   query: "?w=480;800;1200;1600;2200;2880&quality=62&format=avif&as=srcset",
 });
 const webp = import.meta.glob<{ src: string; width: number; height: number }>(
-  "./{home,work,archive}/**/*.webp",
+  "./{home,work,archive,foot}/**/*.webp",
   {
     eager: true,
     import: "default",

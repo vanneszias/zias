@@ -1,5 +1,7 @@
 ---
 import { elsewhere, link, mail, words } from "../copy";
+import "../styles/foot.css";
+import Lights from "./Lights.astro";
 
 /** The contact page has its own way to write. */
 interface Props {
@@ -10,13 +12,10 @@ const { lang } = Astro.locals;
 const copy = words(lang).contact;
 ---
 <footer class="grid foot" id="contact">
-  <div>
-    {invite && (
-      <>
-      <h2 class="title invite">{copy.invite}</h2>
-      <a class="large link mail" href={link(lang, "/contact")}>{copy.write}</a>
-      </>
-    )}
+  <Lights />
+  {invite && <h2 class="title invite">{copy.invite}</h2>}
+  <div class="reach">
+    {invite && <a class="large link mail" href={link(lang, "/contact")}>{copy.write}</a>}
     <a class="large link mail" href={`mailto:${mail}`}>{mail}</a>
     <button class="small quiet copy" type="button" value={mail} data-copied={copy.copied}>{copy.copy}</button>
     <span class="unseen" role="status" data-status></span>

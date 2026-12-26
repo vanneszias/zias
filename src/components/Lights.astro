@@ -1,0 +1,13 @@
+---
+import Picture from "./Picture.astro";
+
+// The evening behind the footer. The lights are a layer of their own, so they
+// can come on one by one (src/client/lights.ts). films/lights.mjs makes the
+// three pictures from one photo. They cover the footer, also when it is narrow.
+const sizes = "max(100vw, 150vh)";
+---
+<div class="evening" aria-hidden="true">
+  <Picture name="foot/evening" {sizes} />
+  <div class="lights"><Picture name="foot/lights" {sizes} /></div>
+  <div class="glow"><Picture name="foot/glow" {sizes} /></div>
+</div>
