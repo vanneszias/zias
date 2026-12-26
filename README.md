@@ -13,6 +13,7 @@ src/
   home/         the homepage film
   work/         one folder per case study: study.ts, its film, its pictures and maybe a Try.astro, a part to use
   archive/      the photos on the archive page, in rows
+  contact/      what the contact form checks and the email it sends, and the photo beside it
   fonts/        Standard, with its licence
   copy.ts       every word of the interface in Dutch and English, and the addresses of both
   pictures.ts   finds pictures and films by name, in every size the build makes
@@ -89,6 +90,17 @@ The site deploys through [Workers Builds](https://developers.cloudflare.com/work
 - After an EmDash upgrade, pending database migrations run on the first request.
 
 To check a deploy without uploading anything, run `npx cf deploy --dry-run`.
+
+## The contact form
+
+`/contact` sends what someone writes to `hello@zias.be` with [Cloudflare Email Service](https://developers.cloudflare.com/email-service/). Answering that email answers them. The site itself stores nothing. Locally nothing is really sent.
+
+Set up once in the Cloudflare dashboard, under Compute > Email Service:
+
+1. Email Sending > Onboard Domain: `zias.be`. This adds records on `cf-bounce.zias.be` and leaves the mail server alone.
+2. Destination addresses: add `hello@zias.be` and confirm it from the email that arrives. Sending to a confirmed address is free.
+
+Until then the page says that sending doesn't work and shows the address. A message that can't be sent is an error in the logs of the Worker.
 
 ## Old addresses
 

@@ -286,3 +286,35 @@ test("a photo opens as large as the screen and closes in its place", async ({
   await expect(viewer).toBeHidden();
   await expect(photos.nth(3)).toBeFocused();
 });
+
+test("a message is sent and answered on the page", async ({ page }) => {
+  await page.goto("/en/contact");
+  const send = page.getByRole("button", { name: "Send" });
+  // Past the browser's own check, to see the one of the site.
+  await page.locator(".letter").evaluate((form: HTMLFormElement) => {
+    form.noValidate = true;
+  });
+  await page.getByLabel("Your message").fill("Hello from a test");
+  await send.click();
+  await expect(page.getByRole("alert")).toHaveText(/valid email address/);
+  await expect(page.getByLabel("Your message")).toHaveValue(
+    "Hello from a test",
+  );
+  await page.getByLabel("your email address").fill("test@example.com");
+  await send.click();
+  await expect(page.locator(".mine")).toHaveText("Hello from a test");
+  await expect(page.locator(".answer")).toContainText("test@example.com");
+  await expect(page.locator(".answer")).toBeFocused();
+  await expect(page.locator(".letter")).toHaveCount(0);
+});
+
+test("a message arrives without JavaScript too", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/contact");
+  await page.getByLabel("Je bericht").fill("Dag uit een test");
+  await page.getByLabel("je e-mailadres").fill("test@example.com");
+  await page.getByRole("button", { name: "Verstuur" }).click();
+  await expect(page.locator(".answer")).toContainText("Bedankt");
+  await context.close();
+});

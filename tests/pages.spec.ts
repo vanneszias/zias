@@ -3,7 +3,15 @@ import { expect, test } from "@playwright/test";
 import { studies } from "../src/work";
 
 const projects = studies.map(({ slug }) => `/work/${slug}`);
-const paths = ["", ...projects, "/writing", "/archive", "/privacy", "/imprint"];
+const paths = [
+  "",
+  ...projects,
+  "/writing",
+  "/archive",
+  "/contact",
+  "/privacy",
+  "/imprint",
+];
 
 for (const [lang, prefix] of [
   ["nl", ""],
@@ -37,6 +45,7 @@ for (const path of [
   ...studies.map(({ slug }) => `/en/work/${slug}`),
   "/en/writing",
   "/en/archive",
+  "/en/contact",
   "/en/privacy",
   "/en/thesis",
 ])

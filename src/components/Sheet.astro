@@ -92,13 +92,13 @@ const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect 
       <a href={link(lang, "", "#werk")} data-word>{copy.work.title}</a>
       <a href={link(lang, "/writing")} data-word>{copy.writing.title}</a>
       <a href={link(lang, "/archive")} data-word>{copy.archive.title}</a>
-      <a href="#contact">{copy.contact.title}</a>
+      <a href={link(lang, "/contact")} data-word>{copy.contact.title}</a>
       <a class="language" href={link(other, path)} lang={other} hreflang={other} aria-label={copy.other.label} data-word>{copy.other.short}</a>
     </header>
     <main id="content">
       <slot />
     </main>
-    <Foot />
+    <Foot invite={path !== "/contact"} />
     <script>
       import "../client";
     </script>

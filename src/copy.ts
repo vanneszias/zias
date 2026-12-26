@@ -85,7 +85,24 @@ const nl = {
   },
   contact: {
     title: "Contact",
-    invite: "Een idee, een vraag of gewoon hallo? Mail me gerust.",
+    description:
+      "Stuur Zias een bericht over een idee, een site of een app, of gewoon om hallo te zeggen.",
+    invite: "Een idee, een vraag of gewoon hallo?",
+    write: "Schrijf me",
+    photo: "Zias, lachend in een wollen trui",
+    hello: [
+      "Hey, ik ben Zias. Waar denk je aan?",
+      "Wat je hier schrijft, komt recht in mijn mailbox.",
+    ],
+    dear: "Dag Zias,",
+    message: "Je bericht",
+    placeholder: "schrijf hier je bericht",
+    reach: "Je bereikt me op",
+    email: "je e-mailadres",
+    send: "Verstuur",
+    sent: ["Bedankt voor je bericht. Ik antwoord je op", "."],
+    incomplete: "Vul een bericht en een geldig e-mailadres in.",
+    failed: `Versturen lukt nu even niet. Mail me gerust op ${mail}.`,
     copy: "Kopieer",
     copied: "Gekopieerd",
     privacy: "Privacy",
@@ -116,7 +133,7 @@ const nl = {
           heading: "Wat er bijgehouden wordt",
           text: [
             "Ik hou geen bezoekersstatistieken bij en de site plaatst geen cookies.",
-            "Als je me mailt, bewaar ik je bericht zolang ik het nodig heb om je te antwoorden.",
+            "Als je me mailt of het contactformulier invult, krijg ik je bericht en je e-mailadres in mijn mailbox. Ik bewaar ze zolang ik ze nodig heb om je te antwoorden. Cloudflare verstuurt het formulier.",
           ],
         },
         {
@@ -216,8 +233,24 @@ const en: typeof nl = {
   },
   contact: {
     title: "Contact",
-    invite:
-      "Got an idea, a question or just want to say hello? Send me an email.",
+    description:
+      "Send Zias a message about an idea, a website or an app, or just to say hello.",
+    invite: "Got an idea, a question or just want to say hello?",
+    write: "Write to me",
+    photo: "Zias, smiling in a woollen jumper",
+    hello: [
+      "Hey, I’m Zias. What’s on your mind?",
+      "What you write here goes straight to my inbox.",
+    ],
+    dear: "Hi Zias,",
+    message: "Your message",
+    placeholder: "write your message here",
+    reach: "You can reach me at",
+    email: "your email address",
+    send: "Send",
+    sent: ["Thanks for your message. I’ll write back to", "."],
+    incomplete: "Fill in a message and a valid email address.",
+    failed: `Sending isn’t working right now. You can email me at ${mail}.`,
     copy: "Copy",
     copied: "Copied",
     privacy: "Privacy",
@@ -248,7 +281,7 @@ const en: typeof nl = {
           heading: "What is collected",
           text: [
             "I keep no visitor statistics, and the site sets no cookies.",
-            "If you email me, I keep your message for as long as I need it to answer you.",
+            "If you email me or fill in the contact form, your message and email address arrive in my inbox. I keep them for as long as I need them to answer you. Cloudflare sends the form.",
           ],
         },
         {

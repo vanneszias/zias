@@ -56,3 +56,7 @@ Something moves because something changed, or because it helps you see where you
 - **Reading:** ten slashes in the header fill up with the text, next to the minutes left.
 
 All of it is CSS (`animation-timeline`). A browser without it, or a reader who asked for less motion, gets the same page standing still.
+
+## Contact
+
+The contact page is a conversation. Zias says hello beside his photo, the reader finishes a letter in large type, and after sending it becomes a message with an answer under it. These are the only speech bubbles on the site.

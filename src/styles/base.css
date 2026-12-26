@@ -254,10 +254,10 @@ button {
 .foot .mail {
   display: inline-block;
   margin-top: clamp(1.5rem, 3vw, 3rem);
+  margin-right: clamp(1.5rem, 3vw, 3rem);
 }
 .foot .copy {
   min-height: 44px;
-  margin-left: 1rem;
   padding-inline: 0.25rem;
 }
 .foot .rows {

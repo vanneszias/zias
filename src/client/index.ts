@@ -2,6 +2,7 @@
 // the page and does nothing without it.
 import "./archive";
 import "./carry";
+import "./contact";
 import "./copy-mail";
 import "./films";
 import "./labels";
