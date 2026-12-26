@@ -13,7 +13,8 @@ export default defineConfig(({ isPreview }) => ({
     previewUrls: true,
     observability: { enabled: true },
     // The CMS does its upkeep, and publishes what was scheduled, every minute.
-    triggers: [triggers.scheduled({ schedule: "* * * * *" })],
+    // Cloudflare refuses a Preview that has a schedule.
+    triggers: isPreview ? [] : [triggers.scheduled({ schedule: "* * * * *" })],
     env: {
       DB: bindings.d1(
         isPreview
@@ -25,6 +26,13 @@ export default defineConfig(({ isPreview }) => ({
       ),
       MEDIA: bindings.r2({
         name: isPreview ? "zias-media-preview" : "zias-media",
+      }),
+      // The contact form. It can only write to this one address, and a visitor
+      // can send five messages a minute.
+      EMAIL: bindings.sendEmail({ destinationAddress: "hello@zias.be" }),
+      LETTERS: bindings.rateLimit({
+        namespace: "1001",
+        simple: { limit: 5, period: 60 },
       }),
       // Sign-in sessions of the CMS.
       SESSION: bindings.kv({

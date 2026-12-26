@@ -1,25 +1,26 @@
 ---
+import { picture } from "../pictures";
 import type { Shot } from "../work/types";
+import Picture from "./Picture.astro";
 
-// One capture of the real thing, with its line of explanation.
+// One picture of a story, with its line of explanation.
 interface Props {
+  /** The project it belongs to. */
+  slug: string;
   shot: Shot;
-  en: boolean;
-  /** The first picture on a page loads with it. The rest wait their turn. */
-  first?: boolean;
+  sizes?: string;
+  /** Right up to the edges of the screen. */
+  bleed?: boolean;
 }
-const { shot, en, first } = Astro.props;
-const caption = shot.caption && (en ? shot.caption.en : shot.caption.nl);
+const { slug, shot, sizes, bleed } = Astro.props;
+const { lang } = Astro.locals;
+const name = `work/${slug}/${shot.image}`;
+const { width, height } = picture(name);
+const [index, of] = shot.part ?? [0, 1];
+const wide =
+  sizes && of > 1 ? `calc(${of} * ${sizes.replace(/^.*, /, "")})` : sizes;
 ---
-<figure class:list={["shot", shot.shape]}>
-  <img
-    src={shot.image.src}
-    width={shot.image.width}
-    height={shot.image.height}
-    alt={en ? shot.alt.en : shot.alt.nl}
-    loading={first ? "eager" : "lazy"}
-    fetchpriority={first ? "high" : undefined}
-    decoding="async"
-  />
-  {caption && <figcaption set:html={caption} />}
+<figure class:list={["shot", { bleed }]} style={{ "--ratio": (width / of / height).toFixed(3) }}>
+  <div class="frame" style={of > 1 && { "--at": `${(index / (of - 1)) * 100}%` }}><Picture {name} alt={shot.alt[lang]} sizes={wide} /></div>
+  {shot.caption && <figcaption class="small quiet" set:html={shot.caption[lang]} />}
 </figure>

@@ -1,0 +1,14 @@
+---
+import Essay from "../../components/Essay.astro";
+import Sheet from "../../components/Sheet.astro";
+import { words } from "../../copy";
+import { loadWriting } from "../../writing";
+
+const { lang } = Astro.locals;
+const { essays } = await loadWriting(lang);
+const essay = essays.find((item) => item.id === Astro.params.slug);
+if (!essay) return Astro.rewrite("/404");
+---
+<Sheet path={essay.path} minutes={essay.minutes} title={essay.title} description={essay.lead ?? words(lang).meta.description}>
+  <Essay title={essay.title} meta={essay.meta} lang="en" content={essay.content} />
+</Sheet>

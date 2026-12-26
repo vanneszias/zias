@@ -1,26 +1,34 @@
 ---
 import { elsewhere, link, mail, words } from "../copy";
-import ExternalArrow from "./ExternalArrow.astro";
 
+/** The contact page has its own way to write. */
 interface Props {
-  en: boolean;
+  invite: boolean;
 }
-const { en } = Astro.props;
-const copy = words(en).contact;
+const { invite } = Astro.props;
+const { lang } = Astro.locals;
+const copy = words(lang).contact;
 ---
-<footer class="sheet" id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title" class="unseen">{copy.title}</h2>
-  <p class="invite">{copy.invite}</p>
-  <a class="mail" href={`mailto:${mail}`}>{mail}</a>
-  <a class="back" href="#top">{copy.top} <span aria-hidden="true">↑</span></a>
-  <ul class="elsewhere">
-    {elsewhere.map((place) => (
-      <li><a href={place.href} rel="me noopener" lang="en">{place.label} <ExternalArrow /></a></li>
-    ))}
-  </ul>
-  <ul class="small-print">
-    <li><a href={link(en, "/privacy")}>{copy.privacy}</a></li>
-    <li><a href={link(en, "/imprint")}>{copy.imprint}</a></li>
-    <li>© {new Date().getFullYear()} Zias van Nes</li>
-  </ul>
+<footer class="grid foot" id="contact">
+  <div>
+    {invite && (
+      <>
+      <h2 class="title invite">{copy.invite}</h2>
+      <a class="large link mail" href={link(lang, "/contact")}>{copy.write}</a>
+      </>
+    )}
+    <a class="large link mail" href={`mailto:${mail}`}>{mail}</a>
+    <button class="small quiet copy" type="button" value={mail} data-copied={copy.copied}>{copy.copy}</button>
+    <span class="unseen" role="status" data-status></span>
+  </div>
+  <div class="rows small">
+    <ul>
+      <li>© {new Date().getFullYear()} Zias van Nes</li>
+      <li><a href={link(lang, "/privacy")}>{copy.privacy}</a></li>
+      <li><a href={link(lang, "/imprint")}>{copy.imprint}</a></li>
+    </ul>
+    <ul>
+      {elsewhere.map((place) => <li><a href={place.href} rel="me noopener">{place.label}</a></li>)}
+    </ul>
+  </div>
 </footer>

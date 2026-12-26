@@ -1,0 +1,18 @@
+---
+// A text that lights up word by word as you scroll, so it is read at the pace
+// of the page (`.read` in home.css). A text in parts gives every part an equal
+// share of the way. What is put inside stays with the last word.
+interface Props {
+  text: string;
+  part?: number;
+  of?: number;
+}
+const { text, part = 0, of = 1 } = Astro.props;
+const words = text.split(" ");
+const last = words.length - 1;
+const at = (i: number) => ({
+  "--at": ((part + i / words.length) / of).toFixed(3),
+});
+---
+
+{words.slice(0, -1).map((word, i) => <><span class="word" style={at(i)}>{word}</span>{" "}</>)}<span class="last"><span class="word" style={at(last)}>{words[last]}</span><slot /></span>

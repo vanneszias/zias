@@ -1,0 +1,73 @@
+---
+import { env } from "cloudflare:workers";
+import Sheet from "../components/Sheet.astro";
+import me from "../contact/me.webp";
+import { letter, longest, read } from "../contact/message";
+import { mail, words } from "../copy";
+import "../styles/contact.css";
+
+// A conversation: Zias says hello, the reader finishes the letter, and it goes
+// to his inbox. The page answers the form itself, so it works without
+// JavaScript. With it only the conversation changes (src/client/contact.ts).
+const { lang } = Astro.locals;
+const copy = words(lang).contact;
+
+let message = { email: "", text: "" };
+let state: "new" | "sent" | "incomplete" | "failed" = "new";
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData().catch(() => new FormData());
+  const filled = read(form);
+  message = filled.message;
+  if (filled.robot) state = "sent";
+  else if (!filled.complete) state = "incomplete";
+  else {
+    try {
+      const { success } = await env.LETTERS.limit({ key: Astro.clientAddress });
+      if (success) await env.EMAIL.send(letter(message));
+      state = success ? "sent" : "failed";
+    } catch (error) {
+      console.error("The contact form could not send a message", error);
+      state = "failed";
+    }
+  }
+  if (state === "incomplete") Astro.response.status = 400;
+  if (state === "failed") Astro.response.status = 503;
+}
+const problem = state === "incomplete" || state === "failed" ? copy[state] : "";
+---
+<Sheet path="/contact" title={copy.title} description={copy.description}>
+  <h1 class="unseen">{copy.title}</h1>
+  <div class="talk" data-failed={copy.failed}>
+    <div class="turn">
+      <img src={me.src} width="128" height="128" alt={copy.photo} />
+      <div>
+        {copy.hello.map((line) => <p class="bubble">{line}</p>)}
+      </div>
+    </div>
+    {state === "sent" ? (
+      <>
+        <div class="turn mine">
+          <p class="bubble">{message.text}</p>
+        </div>
+        <div class="turn answer" role="status" tabindex="-1">
+          <img src={me.src} width="128" height="128" alt="" />
+          <p class="bubble">{copy.sent[0]} {message.email}{copy.sent[1]}</p>
+        </div>
+      </>
+    ) : (
+      <form method="post" class="letter">
+        <p>{copy.dear}</p>
+        <textarea name="message" aria-label={copy.message} placeholder={copy.placeholder} maxlength={longest} rows="1" required>{message.text}</textarea>
+        <p>
+          {copy.reach}
+          <input name="email" type="email" aria-label={copy.email} placeholder={copy.email} value={message.email} autocomplete="email" maxlength="254" required />
+        </p>
+        <input class="unseen" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="send small">
+          <button type="submit">{copy.send}</button>
+          <p role="alert">{problem}</p>
+        </div>
+      </form>
+    )}
+  </div>
+</Sheet>

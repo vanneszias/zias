@@ -1,0 +1,94 @@
+/* The archive: photos in rows of equal height, on the same edges as the rest. */
+.archive {
+  display: grid;
+  gap: var(--gutter);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+  padding-inline: var(--edge);
+}
+.together {
+  display: flex;
+  gap: var(--gutter);
+}
+.together figure {
+  flex: var(--ratio) 1 0;
+}
+.together button {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--raised);
+  cursor: zoom-in;
+}
+.together img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* One of them, as large as the screen. */
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--ground);
+}
+/* Under the bar, so the buttons never lie over a photo. */
+.viewer .shown {
+  position: absolute;
+  inset: var(--bar) 0 0;
+  touch-action: pan-y pinch-zoom;
+}
+.viewer .shown img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.viewer .shown picture {
+  display: contents;
+}
+.viewer .bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--bar);
+  padding-inline: var(--edge);
+}
+.bar .count {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+.bar button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.bar .back svg {
+  rotate: 180deg;
+}
+.bar .close {
+  margin-left: 0.5rem;
+  justify-items: end;
+}
+::view-transition-group(piece) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+
+@media (max-width: 800px) {
+  .together {
+    flex-wrap: wrap;
+  }
+  .together figure {
+    flex-basis: 100%;
+  }
+}

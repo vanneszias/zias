@@ -1,0 +1,208 @@
+/* A project. Its film is where its picture was on the homepage. */
+.cover {
+  padding: var(--bar) var(--edge) 0;
+}
+.cover .panel {
+  /* The introduction fits under it. */
+  height: calc(100svh - var(--bar) - 15.5rem);
+  min-height: 18rem;
+  view-transition-name: var(--name);
+  view-transition-class: picture;
+}
+.head {
+  align-items: start;
+  padding-top: 1.35rem;
+}
+.head h1 {
+  grid-column: 1 / span 4;
+  font-size: clamp(2.5rem, 4.2vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  view-transition-name: var(--name);
+  view-transition-class: name;
+}
+.head .lead {
+  grid-column: 5 / span 4;
+  font-size: clamp(1.25rem, 1.45vw, 1.625rem);
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+.head .facts {
+  grid-column: 9 / -1;
+  display: grid;
+  gap: 0.6rem;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+}
+.facts div + div {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+}
+.text a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* The story. */
+.chapter {
+  row-gap: clamp(2.5rem, 4vw, 4rem);
+}
+.words {
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 1.75rem;
+}
+.words h2 {
+  grid-column: 1 / span 5;
+}
+.words .text {
+  grid-column: 7 / -1;
+  max-width: 34em;
+}
+.text p + p {
+  margin-top: 1em;
+}
+.split .words {
+  grid-column: 1 / span 5;
+  align-content: start;
+}
+.split .words > * {
+  grid-column: 1 / -1;
+}
+.split .beside {
+  grid-column: 7 / -1;
+}
+.beside,
+.shots {
+  display: flex;
+  gap: var(--gutter);
+}
+/* Pictures in a row are equally high, whatever their shape. */
+:is(.beside, .shots) .shot {
+  flex: var(--ratio) 1 0;
+}
+.beside .shot:only-child {
+  flex: 1;
+}
+.frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.frame img {
+  width: 100%;
+}
+/* One picture of a strip. */
+.frame[style] img {
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  object-position: var(--at) 0;
+}
+.shot figcaption {
+  margin-top: 0.9rem;
+}
+.bleed {
+  margin-inline: calc(var(--edge) * -1);
+}
+.bleed .frame {
+  border-radius: 0;
+}
+/* A part of the project to use here, on a colour of its own. */
+.try {
+  --inset: clamp(1.25rem, 3.4vw, 3.75rem);
+  width: 100%;
+  padding: var(--inset);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.examples button {
+  min-height: 44px;
+  padding-inline: 1em;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 99px;
+  transition: background 0.2s;
+}
+.examples button:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+.examples span {
+  margin-right: 0.5rem;
+}
+.next a {
+  display: grid;
+  gap: 1.5rem;
+}
+.next .panel {
+  height: calc(100svh - var(--bar) - var(--credit));
+  margin-inline: var(--edge);
+}
+
+@media (max-width: 800px) {
+  .cover .panel,
+  .next .panel {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .head h1,
+  .head .lead,
+  .head .facts,
+  .words h2,
+  .words .text,
+  .split .words,
+  .split .beside {
+    grid-column: 1 / -1;
+  }
+  .head {
+    row-gap: 1.25rem;
+  }
+  .chapter {
+    row-gap: 1.75rem;
+  }
+  .shots {
+    flex-wrap: wrap;
+  }
+  .shots .shot {
+    flex-basis: 100%;
+  }
+  .many .shot {
+    flex-basis: 40%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .frame,
+    .next .panel {
+      view-timeline: --frame;
+    }
+    .bleed .frame img,
+    .next .panel img {
+      animation: settle linear both;
+      animation-timeline: --frame;
+      animation-range: cover 0% cover 60%;
+    }
+    /* A wide picture opens to the edges of the screen. */
+    .bleed .frame {
+      animation: open linear both;
+      animation-timeline: --frame;
+      animation-range: entry 20% cover 50%;
+    }
+    @keyframes open {
+      from {
+        clip-path: inset(0 var(--edge) round var(--radius));
+      }
+      to {
+        clip-path: inset(0 0 round 0px);
+      }
+    }
+  }
+}

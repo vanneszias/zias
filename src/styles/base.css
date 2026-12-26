@@ -1,0 +1,396 @@
+@import "./tokens.css";
+
+:root {
+  color: var(--ink);
+  background: var(--ground);
+  color-scheme: dark;
+  font: 400 var(--body) / 1.45 var(--sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 6rem;
+  /* The header, and the words under a picture that fills the screen. */
+  --bar: 4.25rem;
+  --credit: 8.25rem;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+::selection {
+  color: var(--ground);
+  background: var(--ink);
+}
+
+/* Every block shares these edges and these twelve columns. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--edge);
+}
+.grid > * {
+  grid-column: 1 / -1;
+}
+.section {
+  margin-top: var(--space);
+}
+.title {
+  font-size: var(--title);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  /* Large round letters sit a little inside their box. */
+  margin-left: -0.035em;
+}
+.large {
+  font-size: var(--large);
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+}
+.small {
+  font-size: var(--small);
+  line-height: 1.4;
+}
+.quiet {
+  color: var(--quiet);
+}
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--quiet);
+  transition: text-decoration-color 0.2s;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.row {
+  display: block;
+  white-space: pre;
+}
+button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: -6rem;
+  left: var(--edge);
+  padding: 0.6em 1em;
+  color: var(--ground);
+  background: var(--ink);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+.top {
+  position: fixed;
+  z-index: 10;
+  view-transition-name: top;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 2vw, 2.25rem);
+  padding: 0.6rem var(--edge);
+  font-size: var(--small);
+  line-height: 1;
+  /* What scrolls under it fades instead of being cut off. */
+  background: linear-gradient(var(--ground) 72%, transparent);
+}
+.top a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.top .language {
+  justify-content: end;
+  min-width: 1.75rem;
+}
+.top .name {
+  margin-right: auto;
+}
+.name svg {
+  width: 2.15rem;
+  fill: currentColor;
+}
+
+.top .progress {
+  position: absolute;
+  left: calc(var(--edge) + 5rem);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.top .progress.on {
+  opacity: 1;
+}
+.progress b {
+  font-weight: 400;
+  color: var(--ink);
+}
+.progress i {
+  margin-right: 0.6em;
+  font-style: normal;
+  color: #4a4a4a;
+}
+
+/* Everything in the header stays on one line on a phone. */
+@media (max-width: 480px) {
+  .top {
+    gap: 3.1vw;
+    font-size: clamp(0.75rem, 3.8vw, 1rem);
+  }
+}
+
+/* A picture that fills its frame, with a film over it as soon as it plays. */
+.film {
+  position: relative;
+}
+.panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.panel :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.panel video {
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  visibility: hidden;
+}
+.panel video.on {
+  visibility: visible;
+}
+.playing {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: clamp(0.4rem, 1vw, 1rem);
+  color: #fff;
+  background: rgb(10 10 10 / 0.55);
+  border-radius: 50%;
+}
+.playing[hidden],
+.playing:not(.stopped) .arrow,
+.playing.stopped .bars {
+  display: none;
+}
+
+/* Footer */
+.foot {
+  row-gap: clamp(4rem, 8vw, 8rem);
+  margin-top: var(--space);
+  padding-block: clamp(3rem, 6vw, 6rem) var(--edge);
+}
+.foot .invite {
+  max-width: 18em;
+}
+.foot .mail {
+  display: inline-block;
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  margin-right: clamp(1.5rem, 3vw, 3rem);
+}
+.foot .copy {
+  min-height: 44px;
+  padding-inline: 0.25rem;
+}
+.foot .rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 3rem;
+}
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 2vw, 2.25rem);
+}
+.foot li,
+.foot li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (hover: hover) {
+  .top a,
+  .foot a {
+    transition: opacity 0.2s;
+  }
+  .top a:hover,
+  .foot li a:hover {
+    opacity: 0.6;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    --credit: 13.5rem;
+  }
+  .top .progress {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .foot .rows {
+    flex-direction: column-reverse;
+  }
+  .foot li:first-child:not(:has(a)) {
+    flex-basis: 100%;
+  }
+}
+
+/* Motion that every page shares. Titles rise into place once, lines of text
+   settle as they scroll in, and pages hand over to each other. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+@keyframes settle {
+  from {
+    scale: 1.1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  :is(.hero, .head) > * {
+    animation: rise 0.9s var(--ease) both;
+  }
+  :is(.hero, .head) > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .head > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  /* The page is already there after a language switch. */
+  [data-switched] :is(.hero, .head) > * {
+    animation: none;
+  }
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 16rem);
+    }
+  }
+
+  /* From the homepage to a project the picture stays where it is, and the
+     film opens over it from below, like one project over the last. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.7s;
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-old(root) {
+    animation-duration: 0.2s;
+  }
+  ::view-transition-new(root) {
+    animation-duration: 0.4s;
+  }
+  ::view-transition-group(.picture) {
+    overflow: clip;
+    border-radius: var(--radius);
+  }
+  ::view-transition-old(.picture),
+  ::view-transition-new(.picture) {
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+    animation: none;
+  }
+  ::view-transition-new(.picture) {
+    animation: open-up 0.8s cubic-bezier(0.6, 0, 0.15, 1) both;
+  }
+  ::view-transition-old(.picture):only-child,
+  ::view-transition-new(.picture):only-child {
+    animation: none;
+  }
+  ::view-transition-old(.name),
+  ::view-transition-new(.name) {
+    width: auto;
+    height: 100%;
+    animation-duration: 0.3s;
+  }
+  @keyframes open-up {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

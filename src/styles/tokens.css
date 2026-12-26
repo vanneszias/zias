@@ -1,10 +1,4 @@
 @font-face {
-  font-family: Jost;
-  src: url("../fonts/jost.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
   font-family: Standard;
   src: url("../fonts/standard-book.woff2") format("woff2");
   font-display: swap;
@@ -16,37 +10,22 @@
   font-display: swap;
 }
 :root {
-  /* Every colour is a pair: on white paper, and on the black of the ink. */
-  --ground: light-dark(#fff, #101011);
-  --ink: light-dark(#101011, #f4f3ee);
-  --cobalt: light-dark(#123fca, #6b8afd);
-  --red: light-dark(#f53621, #ff5640);
-  --paper: light-dark(#f8f7f2, #1b1b1d);
-  --guide: light-dark(rgb(255 0 145 / 65%), rgb(255 70 170 / 42%));
-  /* Rules between rows, and text that steps back. */
-  --rule: color-mix(in srgb, var(--ink) 22%, transparent);
-  --quiet: color-mix(in srgb, var(--ink) 62%, transparent);
-  --reading: Standard, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --display: Jost, sans-serif;
-  --display-weight: 365;
-  --title-weight: 425;
-  --tracking: -0.034em;
-  --leading: 1.28;
-  --columns: 12;
-  --gutter: clamp(14px, 1.2vw, 21px);
-  --width: min(77.5%, 1359px);
-}
-@media (max-width: 850px) {
-  :root {
-    --columns: 6;
-    --gutter: 14px;
-    --width: calc(100% - 72px);
-  }
-}
-@media (max-width: 560px) {
-  :root {
-    --columns: 4;
-    --gutter: 11px;
-    --width: calc(100% - 44px);
-  }
+  /* Black, white and one grey. Colour comes from the projects. */
+  --ground: #0a0a0a;
+  --ink: #f5f5f5;
+  --quiet: #969696;
+  --rule: #2a2a2a;
+  --raised: #171717;
+
+  --sans: Standard, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --small: 1rem;
+  --body: clamp(1.125rem, 1.3vw, 1.375rem);
+  --large: clamp(1.625rem, 2.8vw, 3rem);
+  --title: clamp(2.75rem, 7.4vw, 8.5rem);
+
+  --edge: clamp(20px, 2.2vw, 40px);
+  --gutter: clamp(12px, 1.4vw, 24px);
+  --space: clamp(6.5rem, 13vw, 14rem);
+  --radius: clamp(8px, 0.9vw, 14px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

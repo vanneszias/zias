@@ -1,9 +1,4 @@
 import type { Study } from "../types";
-import gesture from "./gesture.webp";
-import phoneGesture from "./phone-gesture.webp";
-import phoneList from "./phone-list.webp";
-import qr from "./qr.webp";
-import search from "./search.webp";
 
 const study: Study = {
   slug: "smog",
@@ -12,103 +7,82 @@ const study: Study = {
   address: "app.smog.vlaanderen",
   year: "2025",
   ongoing: true,
-  kind: {
-    nl: "web- en mobiele app",
-    en: "web and mobile app",
+  kind: { nl: "web- en mobiele app", en: "web and mobile app" },
+  made: {
+    nl: "een app met bijna vijfhonderd gebaren",
+    en: "an app with nearly five hundred signs",
   },
   summary: {
-    nl: "Hoe maak je het gebaar voor ‘vlinder’? Zoek het woord op, bekijk het filmpje en deel het met iemand die mee oefent.",
-    en: "How do you sign ‘butterfly’? Look up the word, watch someone sign it and share the clip with the person you’re practising with.",
+    nl: "App waarin ouders, leerkrachten en vrienden bijna vijfhonderd gebaren kunnen opzoeken.",
+    en: "An app where parents, teachers and friends can look up nearly five hundred signs.",
   },
   lead: {
-    nl: "SMOG staat voor Spreken Met Ondersteuning van Gebaren. Terwijl je praat, maak je bij de belangrijkste woorden een gebaar. In de app van SMOG & Co zie je in een kort filmpje hoe dat gaat. Je kan ook gewoon op de website meekijken.",
-    en: "SMOG stands for <em>Spreken Met Ondersteuning van Gebaren</em>. It’s a way of supporting speech by signing the key words as you talk. The SMOG & Co app and website show each sign in a short video.",
+    nl: "SMOG helpt kinderen en volwassenen die moeilijk praten. Je spreekt gewoon, en bij de belangrijkste woorden maak je een gebaar. Ik ontwierp en bouwde de app waarin je die gebaren opzoekt, en de website van SMOG & Co.",
+    en: "SMOG helps children and adults who find it hard to speak. You talk as you normally would, and make a sign for the most important words. I designed and built the app for looking up those signs, and the SMOG & Co website.",
   },
   facts: {
-    client: {
-      nl: "SMOG & Co vzw, Antwerpen",
-      en: "SMOG & Co vzw, Antwerp",
-    },
+    client: { nl: "SMOG & Co vzw, Antwerpen", en: "SMOG & Co vzw, Antwerp" },
     role: {
       nl: "Ontwerp en ontwikkeling van de app en de website",
       en: "Design and development of the app and website",
     },
   },
-  cover: {
-    image: gesture,
-    shape: "wide",
-    alt: {
-      nl: "Een vrouw doet het gebaar voor ‘aap’ voor. Links van de video staan de andere gebaren en thema’s.",
-      en: "A woman demonstrates the sign for ‘aap’ (monkey) beside a list of signs and topics.",
-    },
+  ground: "#0a4f45",
+  film: {
+    nl: "Een vrouw toont het gebaar voor ‘vlinder’ op een telefoon. Daarachter schuift een muur van filmpjes voorbij, elk met een ander woord en een ander gebaar.",
+    en: "A woman shows the sign for ‘vlinder’, butterfly, on a phone. Behind it a wall of clips slides past, each with another word and another sign.",
   },
   chapters: [
     {
-      id: "search",
+      id: "at-the-table",
       title: {
-        nl: "Camion",
-        en: "Looking up ‘camion’",
+        nl: "Een gebaar snel terugvinden",
+        en: "Finding a sign again quickly",
       },
-      blocks: [
+      text: [
         {
-          kind: "text",
-          text: {
-            nl: "Probeer eens ‘camion’ in te tikken. In de lijst heet het gebaar ‘Autobus’. Ook voor ‘vrachtwagen’ en ‘tractor’ gebruik je datzelfde gebaar. Je vindt het met elk van die woorden.",
-            en: "In Flanders you might call a lorry a <em>camion</em> or a <em>vrachtwagen</em>. Try either word and you’ll find a video called ‘Autobus’. All three words share a sign.",
-          },
+          nl: "SMOG werkt pas als ouders, leerkrachten en vrienden de gebaren ook kennen. Ze leren die in een cursus. Een week later zijn ze er vaak al enkele vergeten.",
+          en: "SMOG only works if parents, teachers and friends know the signs too. They learn them on a course. A week later, they’ve often forgotten a few.",
         },
         {
-          kind: "shot",
-          shot: {
-            image: search,
-            shape: "wide",
-            alt: {
-              nl: "De zoekopdracht ‘camion’ levert één resultaat op. Bij ‘Autobus’ staan ook ‘tractor’, ‘vrachtwagen’ en ‘camion’.",
-              en: "A search for ‘camion’ returns ‘Autobus’, with ‘tractor’, ‘vrachtwagen’ and ‘camion’ listed underneath.",
-            },
-            caption: {
-              nl: "Ook met een tikfout lukt het. Probeer maar eens ‘vlindr’.",
-              en: "Try typing ‘vlindr’ and you’ll still find ‘vlinder’, the Dutch word for butterfly.",
-            },
-          },
+          nl: "Daarvoor dient de app. Je zoekt een woord op en ziet een kort filmpje waarin iemand het gebaar voordoet. Dat is duidelijker dan een beschrijving of een tekening, zeker bij een beweging als ‘vlinder’ hieronder. Er staan ondertussen bijna vijfhonderd gebaren in.",
+          en: "That’s what the app is for. You look up a word and watch a short clip of someone making the sign. That’s clearer than a description or a drawing, especially for a movement like <em>vlinder</em>, butterfly, below. There are nearly five hundred signs in it by now.",
         },
       ],
-    },
-    {
-      id: "practice",
-      title: {
-        nl: "Samen oefenen",
-        en: "Practising together",
-      },
       blocks: [
         {
-          kind: "text",
-          text: {
-            nl: "Stel dat je thuis de gebaren voor dieren oefent. Met het plusje naast elk woord zet je ze samen in een lijstje. Op je gsm kan je daar meteen mee beginnen. Maak je later een account aan, dan gaan je lijstjes en favorieten mee.",
-            en: "Say you’re practising animal signs at home. Tap the plus beside each word to make a list. In the mobile app you can start as a guest. If you create an account later, your lists and favourites come with you.",
-          },
-        },
-        {
-          kind: "shots",
+          kind: "row",
           shots: [
             {
-              image: phoneList,
-              shape: "tall",
+              image: "frames",
+              part: [0, 4],
               alt: {
-                nl: "De lijst met gebaren op een gsm. Naast elk woord staat een plusje.",
-                en: "The mobile list of signs with a plus button beside each word.",
+                nl: "Het gebaar voor ‘vlinder’ begint met de handen bij mekaar, laag voor het lichaam.",
+                en: "The sign for ‘butterfly’ starts with the hands together, low in front of the body.",
               },
             },
             {
-              image: phoneGesture,
-              shape: "tall",
+              image: "frames",
+              part: [1, 4],
               alt: {
-                nl: "Onder de video voor ‘aap’ staan de woorden die hetzelfde gebaar gebruiken.",
-                en: "The clip for ‘aap’ with related words below it.",
+                nl: "De handen komen omhoog.",
+                en: "The hands come up.",
               },
-              caption: {
-                nl: "Het gebaar voor ‘aap’ kan je ook gebruiken voor ‘gorilla’.",
-                en: "You can use the sign for ‘monkey’ for ‘gorilla’ too.",
+            },
+            {
+              image: "frames",
+              part: [2, 4],
+              alt: {
+                nl: "De polsen kruisen.",
+                en: "The wrists cross.",
+              },
+            },
+            {
+              image: "frames",
+              part: [3, 4],
+              alt: {
+                nl: "Twee open handen, gekruist voor de borst.",
+                en: "Two open hands, crossed in front of the chest.",
               },
             },
           ],
@@ -116,40 +90,56 @@ const study: Study = {
       ],
     },
     {
-      id: "web-and-app",
+      id: "search",
       title: {
-        nl: "Een gebaar doorsturen",
-        en: "Sharing a sign",
+        nl: "Zoeken met je eigen woorden",
+        en: "Searching in your own words",
       },
+      text: [
+        {
+          nl: "Niet iedereen gebruikt hetzelfde woord. Zoek je ‘camion’ of ‘vrachtwagen’, dan kom je bij hetzelfde filmpje uit. Het heet ‘Autobus’, omdat een bus en een vrachtwagen in SMOG hetzelfde gebaar hebben.",
+          en: "Not everyone uses the same word. In Flanders a lorry is a <em>camion</em> or a <em>vrachtwagen</em>, and both lead to the same clip. It’s called <em>Autobus</em>, because a bus and a lorry share one sign in SMOG.",
+        },
+        {
+          nl: "De app vangt ook tikfouten op: met ‘vlindr’ vind je ‘vlinder’. Je kan het hieronder proberen met negen gebaren uit de app.",
+          en: "The app handles typos too: <em>vlindr</em> still finds <em>vlinder</em>. You can try it below with nine signs from the app.",
+        },
+      ],
       blocks: [
         {
-          kind: "text",
-          text: {
-            nl: "Op een screenshot van een gebaar mis je net de beweging. Maak je er toch een in de app, dan stelt die voor om de link naar het filmpje door te sturen.",
-            en: "A screenshot of a sign leaves out the movement. Take one in the app and it offers to share a link to the video.",
+          kind: "try",
+        },
+      ],
+    },
+    {
+      id: "sponsor-a-sign",
+      title: { nl: "Een gebaar sponsoren", en: "Sponsoring a sign" },
+      beside: [
+        {
+          image: "sponsor",
+          part: [0, 2],
+          alt: {
+            nl: "Het filmpje voor ‘vlinder’: een vrouw met gekruiste handen voor haar borst.",
+            en: "The clip for ‘vlinder’: a woman with her hands crossed in front of her chest.",
           },
         },
         {
-          kind: "text",
-          text: {
-            nl: "Op de website kan je bij elk gebaar ook een QR-code downloaden. Druk die bijvoorbeeld af naast een prentje van een vlinder. Wie de code scant, ziet meteen hoe je het gebaar maakt.",
-            en: "Each sign on the website also has a QR code you can download. Print it next to a picture of a butterfly and anyone who scans it can watch the sign.",
+          image: "sponsor",
+          part: [1, 2],
+          alt: {
+            nl: "Het einde van dat filmpje: ‘Met de warme steun van: de Vleugels’.",
+            en: "The end of that clip, in Dutch: ‘With the warm support of: de Vleugels’.",
           },
         },
+      ],
+      text: [
         {
-          kind: "shot",
-          shot: {
-            image: qr,
-            shape: "wide",
-            alt: {
-              nl: "Een venster met de QR-code voor ‘aap’ en knoppen om de link te kopiëren of de code te downloaden.",
-              en: "The QR code for ‘monkey’ with buttons to copy the link or download the code.",
-            },
-            caption: {
-              nl: "Staat de app op je gsm, dan opent het filmpje daar.",
-              en: "If you have the app on your phone, the video opens there.",
-            },
-          },
+          nl: "SMOG & Co is een vzw. Wie wil helpen, kan een gebaar kiezen en dat een jaar lang steunen. De naam van de sponsor staat dan aan het einde van het filmpje.",
+          en: "SMOG & Co is a non-profit. If you want to help, you can choose a sign and support it for a year. The sponsor’s name then appears at the end of the clip.",
+        },
+        {
+          nl: "Het gebaar voor ‘vlinder’ wordt gesteund door De Vleugels.",
+          en: "The sign for <em>vlinder</em>, butterfly, is supported by De Vleugels, which means ‘the wings’.",
         },
       ],
     },

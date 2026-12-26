@@ -1,10 +1,4 @@
 import type { Study } from "../types";
-import cities from "./cities.webp";
-import home from "./home.webp";
-import leuven from "./leuven.webp";
-import phoneAntwerpen from "./phone-antwerpen.webp";
-import phoneForm from "./phone-form.webp";
-import plans from "./plans.webp";
 
 const study: Study = {
   slug: "atelier-4",
@@ -12,17 +6,18 @@ const study: Study = {
   url: "https://ateliervier.be",
   address: "ateliervier.be",
   year: "2026",
-  kind: {
-    nl: "website en huisstijl",
-    en: "website and identity",
+  kind: { nl: "huisstijl en website", en: "identity and website" },
+  made: {
+    nl: "de huisstijl van een nieuw netwerk voor makers,",
+    en: "the identity of a new network for makers,",
   },
   summary: {
-    nl: "Ook na de zomer blijven de makers van Kunstenkamp afspreken. Op de site van Atelier 4 kies je mee waar.",
-    en: "Atelier 4 brings artists and musicians from Kunstenkamp together year-round. You help choose where they’ll meet first.",
+    nl: "Huisstijl en website voor een nieuw initiatief van Kunstenkamp. Elke stad kreeg een eigen pagina met eigen kleuren.",
+    en: "Identity and website for a new initiative by Kunstenkamp. Every city has its own page in its own colours.",
   },
   lead: {
-    nl: "Wat doe je met al die muziek en kunst als het kamp gedaan is? Met Atelier 4 brengt Kunstenkamp de makers ook door het jaar samen. Toen ik de site ontwierp, lagen de datum en de plek voor de eerste bijeenkomst nog niet vast.",
-    en: "What happens to all the music and art you make together once camp is over? Kunstenkamp started Atelier 4 to keep those collaborations going. When I designed the site, the first date and venue were still up in the air.",
+    nl: "Op Kunstenkamp leren kunstenaars, muzikanten en makers mekaar kennen. Atelier 4 brengt hen ook de rest van het jaar samen, in steden over heel Vlaanderen. Ik maakte de huisstijl en de website.",
+    en: "Artists, musicians and makers get to know each other at Kunstenkamp. Atelier 4 brings them together for the rest of the year too, in cities across Flanders. I made the identity and the website.",
   },
   facts: {
     client: {
@@ -30,72 +25,44 @@ const study: Study = {
       en: "Atelier 4, an initiative of Kunstenkamp",
     },
     role: {
-      nl: "Ontwerp en ontwikkeling",
-      en: "Design and development",
+      nl: "Huisstijl, ontwerp en ontwikkeling",
+      en: "Identity, design and development",
     },
   },
-  cover: {
-    image: home,
-    shape: "wide",
-    alt: {
-      nl: "Vier vakken met de slogan ‘Kunstenkamp, het hele jaar door.’, een 4 op een roze vlak, een gitaar en de knop ‘Ik wil erbij zijn’.",
-      en: "Four panels with a year-round invitation to Kunstenkamp, a 4 on pink, a guitar and a button to join in.",
-    },
+  ground: "#f1f1ee",
+  film: {
+    nl: "Vier blokken vormen het logo van Atelier 4. Ze draaien en tonen telkens een andere stad: Gent, Antwerpen, Leuven, Brussel en Mechelen.",
+    en: "Four blocks form the Atelier 4 logo. They turn to show one city after another: Ghent, Antwerp, Leuven, Brussels and Mechelen.",
   },
   chapters: [
     {
-      id: "the-cities",
-      title: {
-        nl: "Waar beginnen we?",
-        en: "Where do we start?",
-      },
-      blocks: [
-        {
-          kind: "text",
-          text: {
-            nl: "Gent, Antwerpen, Leuven, Brussel of Mechelen. Als je je naam achterlaat, kies je de stad waar jij naartoe zou komen. Atelier 4 begint waar de meeste mensen zich melden.",
-            en: "Leave your name and choose the city you’d travel to. Whichever city gets the most names hosts the first gathering.",
-          },
-        },
-        {
-          kind: "shot",
-          shot: {
-            image: cities,
-            shape: "wide",
-            alt: {
-              nl: "Vijf gekleurde tegels voor de steden en een zesde met de vraag ‘Jouw stad hier?’.",
-              en: "Tiles for Ghent, Antwerp, Leuven, Brussels and Mechelen, with one more asking ‘Your city here?’",
-            },
-            caption: {
-              nl: "Woon je ergens anders? In het zesde vak kan je zelf een stad voorstellen.",
-              en: "The sixth tile lets you suggest a town of your own.",
-            },
-          },
-        },
-      ],
-    },
-    {
       id: "just-started",
       title: {
-        nl: "Dertig jaar kampliederen",
-        en: "Thirty years of camp songs",
+        nl: "Een site voor iets dat nog moet beginnen",
+        en: "A site for something that hasn’t started yet",
       },
-      blocks: [
+      text: [
         {
-          kind: "text",
-          text: {
-            nl: "‘30 jaar kampliederen’ is een van de eerste ideeën. Je kan al laten weten dat je wil meedoen, ook al is er nog geen datum. Rond ‘In voorbereiding’ staat een stippellijn. Overal op de site betekent die dat er nog iets kan veranderen.",
-            en: "One of the first ideas was to revisit thirty years of camp songs. You can put your name down before there’s a date. A dotted outline marks anything that’s still up for discussion. Here it frames the words ‘In voorbereiding’, or ‘in the works’.",
-          },
+          nl: "Toen ik aan de site begon, was er een naam en een idee. Er was nog geen datum, geen locatie en geen foto van een eerste avond.",
+          en: "When I began on the site, there was a name and an idea. There was no date yet, no venue and no photo of a first evening.",
         },
+        {
+          nl: "De site zegt daarom duidelijk wat al vastligt en wat niet. ‘We zijn net begonnen. Wie er nu bij komt, bouwt mee’, staat er. Een plan dat nog kan veranderen heeft een stippellijn, en een avond zonder definitieve naam staat er met een werktitel.",
+          en: "So the site is clear about what is settled and what isn’t. It says: ‘We’ve only just started. Join now and you help build it.’ A plan that may still change has a dotted outline, and an evening without a final name is marked as a working title.",
+        },
+      ],
+      blocks: [
         {
           kind: "shot",
           shot: {
-            image: plans,
-            shape: "wide",
+            image: "phones",
             alt: {
-              nl: "Een grote roze 30 naast een foto van een kloostergewelf. Bij allebei staat ‘In voorbereiding’ in een gestippeld kader.",
-              en: "A pink 30 and a photograph of a vaulted ceiling. Both plans carry the same dotted ‘In preparation’ label.",
+              nl: "Drie telefoons op roze: de pagina van Leuven, het formulier ‘Ik wil erbij zijn’ en de startpagina.",
+              en: "Three phones on pink: the Leuven page, the form for joining in and the homepage.",
+            },
+            caption: {
+              nl: "De pagina van Leuven, het inschrijfformulier en de startpagina. In het formulier geef je aan wat je maakt, of dat je liever komt helpen.",
+              en: "The Leuven page, the sign-up form and the homepage. In the form you say what you make, or that you’d rather come and help.",
             },
           },
         },
@@ -104,60 +71,69 @@ const study: Study = {
     {
       id: "the-mark",
       title: {
-        nl: "Vier vakken",
-        en: "Four squares",
+        nl: "Het logo is ook de indeling van de site",
+        en: "The logo is also the layout",
       },
+      text: [
+        {
+          nl: "Het logo bestaat uit vier vierkanten. Drie ervan hebben dezelfde kleur. Het vierde staat rechtsboven, heeft een eigen kleur en draagt de 4.",
+          en: "The logo is made of four squares. Three of them share a colour. The fourth sits top right, has a colour of its own and carries the 4.",
+        },
+        {
+          nl: "De startpagina gebruikt dezelfde vier vakken, zo groot als je scherm: een titel, een foto, een korte tekst met een knop, en de 4.",
+          en: "The homepage uses the same four squares at the size of your screen: a headline, a photo, a short text with a button, and the 4.",
+        },
+      ],
       blocks: [
         {
-          kind: "text",
-          text: {
-            nl: "Bovenaan zie je het logo van Atelier 4 in het klein. Kijk je naar de hele pagina, dan zie je het nog eens. Ik heb de vier vakken gevuld met tekst en beeld. De 4 blijft rechtsboven staan.",
-            en: "Look in the corner and you’ll see the Atelier 4 logo. Take a step back and you’ll see it again. I used its four squares to frame the words and pictures, with the 4 in the top right.",
-          },
-        },
-        {
           kind: "shot",
+          bleed: true,
           shot: {
-            image: leuven,
-            shape: "wide",
+            image: "blocks",
             alt: {
-              nl: "De Leuvense pagina met een straatje in het Groot Begijnhof in blauwe rasterpuntjes en een 4 op een abrikooskleurig vlak.",
-              en: "A lane in Leuven’s Groot Begijnhof in blue halftone dots, with a 4 on an apricot square.",
-            },
-            caption: {
-              nl: "Voor Leuven koos ik kobaltblauw en abrikoos.",
-              en: "I paired cobalt blue with apricot for Leuven.",
+              nl: "De vier blokken halverwege een draai, van het groen van Gent naar het rood van Antwerpen.",
+              en: "The four blocks halfway through a turn, from Ghent’s green to Antwerp’s red.",
             },
           },
         },
+      ],
+    },
+    {
+      id: "the-cities",
+      title: {
+        nl: "Vijf steden, vijf kleurenpaletten",
+        en: "Five cities, five colour palettes",
+      },
+      text: [
         {
-          kind: "shots",
-          shots: [
-            {
-              image: phoneAntwerpen,
-              shape: "tall",
-              alt: {
-                nl: "De Antwerpse pagina met de Sint-Annatunnel in rode rasterpuntjes.",
-                en: "The Antwerp page with the Sint-Annatunnel in red halftone dots.",
-              },
-              caption: {
-                nl: "De Antwerpse tunnel in vermiljoen en hemelsblauw.",
-                en: "Antwerp’s pedestrian tunnel in vermilion and sky blue.",
-              },
-            },
-            {
-              image: phoneForm,
-              shape: "tall",
-              alt: {
-                nl: "Op het formulier ‘Ik wil erbij zijn’ staat Leuven al aangeduid.",
-                en: "Leuven is selected in the form for joining in.",
-              },
-              caption: {
-                nl: "Kom je via de pagina van Leuven, dan is je stad al ingevuld.",
-                en: "Arrive from the Leuven page and the form remembers your city.",
-              },
-            },
-          ],
+          nl: "Wie wil meedoen, kiest de stad die het dichtst bij is. Atelier 4 begint waar de meeste makers wonen.",
+          en: "If you want to join, you choose the city nearest to you. Atelier 4 begins where most of the makers live.",
+        },
+        {
+          nl: "Elke stad heeft een eigen pagina met drie kleuren en een foto. Gent is bosgroen met oranje. Leuven is kobaltblauw met abrikoos en toont het Groot Begijnhof. Voor Antwerpen gebruikte ik een foto van de Sint-Annatunnel. Hieronder kan je ze alle vijf bekijken.",
+          en: "Every city has its own page with three colours and a photo. Ghent is forest green with orange. Leuven is cobalt blue with apricot and shows the Groot Begijnhof. For Antwerp I used a photo of the Sint-Anna tunnel. You can look at all five below.",
+        },
+        {
+          nl: "Kunstenkamp kan zelf een stad toevoegen en er drie kleuren voor kiezen. De site meet meteen het contrast en waarschuwt als tekst op een van die kleuren moeilijk leesbaar is.",
+          en: "Kunstenkamp can add a city and pick its three colours without my help. The site measures the contrast right away and gives a warning if text would be hard to read on one of them.",
+        },
+      ],
+      blocks: [
+        {
+          kind: "try",
+        },
+      ],
+    },
+    {
+      id: "the-voice",
+      title: {
+        nl: "Een schrijfwijzer voor nieuwe teksten",
+        en: "A guide for writing new texts",
+      },
+      text: [
+        {
+          nl: "Bij de site hoort een korte schrijfwijzer, voor wie er later teksten aan toevoegt. Die beschrijft de toon: zoals een vriend van op kamp je iets zou vertellen. Vlaamse woorden als ‘goesting’ en ‘amai’ mogen, met een maximum van twee per pagina.",
+          en: "The site comes with a short writing guide, for whoever adds texts to it later. It describes the tone: the way a friend from camp would tell you something. Flemish words like <em>goesting</em> and <em>amai</em> are welcome, with a maximum of two per page.",
         },
       ],
     },

@@ -12,3 +12,11 @@ dist
 !.env.example
 .dev.vars
 .dev.vars.*
+
+# Captures of client sites that the films are made from
+films/in
+films/out
+
+# Playwright
+test-results
+playwright-report

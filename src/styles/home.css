@@ -1,0 +1,381 @@
+/* The homepage. */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--bar) + clamp(2.5rem, 6svh, 5rem));
+}
+.hero .title {
+  max-width: 10.5em;
+  font-size: clamp(2.75rem, min(6.4vw, 11.5svh), 7.5rem);
+}
+.hero .intro {
+  max-width: 21em;
+  margin-top: 1.5rem;
+}
+/* The film has the black of the page, so only the sites in it show. Lighten
+   evens out what decoding does to that black. */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  background: var(--ground);
+}
+.stage .film {
+  position: static;
+  width: 100%;
+}
+.stage .panel {
+  aspect-ratio: 16 / 9;
+  mix-blend-mode: lighten;
+  border-radius: 0;
+}
+/* The sites in the film. The one that is up is lit. */
+.sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  width: 100%;
+  padding-inline: var(--edge);
+}
+.sites a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--quiet);
+  transition: color 0.4s;
+}
+.sites a:is(.up, :hover, :focus-visible) {
+  color: var(--ink);
+}
+.belief {
+  padding-block: clamp(6rem, 18svh, 12rem);
+}
+.belief p {
+  font-size: clamp(2.125rem, 5vw, 6rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+/* Everyone in the sentence leads to their project. */
+.belief a {
+  text-decoration: underline transparent 0.04em;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.25s;
+}
+.belief a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+/* A picture stays with the word before it. */
+.belief .last {
+  white-space: nowrap;
+}
+.belief .panel {
+  display: inline-block;
+  width: 1.8em;
+  height: 0.86em;
+  margin-inline: 0.26em 0.06em;
+  border-radius: 0.14em;
+  vertical-align: -0.12em;
+}
+
+/* The projects. */
+.works {
+  scroll-margin-top: -6rem;
+}
+.work + .work {
+  margin-top: clamp(3.5rem, 6vw, 6.5rem);
+}
+.work a {
+  display: block;
+}
+.work .panel {
+  aspect-ratio: 2;
+  margin-inline: var(--edge);
+}
+.work a:focus-visible {
+  outline: none;
+}
+.work a:focus-visible .panel {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+/* The words under a project's picture. */
+.credit {
+  align-items: baseline;
+  padding-block: 1.35rem 1.6rem;
+}
+.credit h2 {
+  grid-column: 1 / span 4;
+}
+.credit p {
+  grid-column: 5 / span 5;
+  max-width: 30em;
+}
+.credit .kind {
+  grid-column: 10 / -1;
+  text-align: right;
+}
+
+/* About. */
+.about h2,
+.writing h2 {
+  margin-bottom: 1.5rem;
+}
+.about .large,
+.writing .large {
+  max-width: 24em;
+}
+
+/* The latest texts. */
+.latest {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+/* Titles and the lines under them start at the same height in every column. */
+.latest li,
+.latest a {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 1rem;
+}
+.latest a {
+  padding: 1rem 1.5rem 2rem 0;
+  border-top: 1px solid var(--rule);
+  transition: border-color 0.25s;
+}
+.latest h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.writing .all {
+  justify-self: start;
+  margin-top: 1rem;
+}
+@media (hover: hover) {
+  .latest a:hover {
+    border-color: var(--ink);
+  }
+}
+
+@media (max-width: 800px) {
+  .stage .panel {
+    --aside: 0px;
+    --grown: 1;
+    /* The phone's own cut of the film (films/encode.sh). */
+    width: 100%;
+    aspect-ratio: 1.08;
+  }
+  .sites {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .belief .panel {
+    width: 1.3em;
+  }
+  .work .panel {
+    aspect-ratio: 4 / 5;
+  }
+  .credit {
+    row-gap: 0.4rem;
+  }
+  .credit h2,
+  .credit p,
+  .credit .kind {
+    grid-column: 1 / -1;
+  }
+  .credit .kind {
+    text-align: left;
+  }
+  .latest {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+/* Projects lie on top of each other, fixed to the screen. Each list item is a
+   window on its own project, so the next one opens over the last. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
+  .work {
+    height: 130svh;
+    clip-path: inset(0);
+    view-timeline: --work;
+  }
+  .work + .work {
+    margin-top: 0;
+  }
+  .work:last-child {
+    height: 112svh;
+  }
+  .work a {
+    height: 100%;
+  }
+  .window,
+  .credit {
+    position: fixed;
+    inset-inline: 0;
+  }
+  .window {
+    top: var(--bar);
+    height: calc(100svh - var(--bar) - var(--credit));
+  }
+  .credit {
+    top: calc(100svh - var(--credit));
+  }
+  .work .panel {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+/* What follows is moved by scrolling, and only by scrolling: it goes forward,
+   stops and goes back with the reader. */
+@property --shown {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stage .panel {
+      animation: grow linear both;
+      animation-timeline: --reel;
+      animation-range: entry 78% contain 75%;
+    }
+    .reel {
+      view-timeline: --reel;
+    }
+    @media (min-width: 801px) {
+      /* The title above, the film to the right under it, and the names at
+         the foot of the first screen. */
+      .hero {
+        height: 43svh;
+      }
+      .reel {
+        --top: 25svh;
+        height: 180svh;
+        margin-top: calc(var(--top) - 43svh);
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+      }
+      /* Beside the film, until it grows over them. */
+      .sites {
+        position: absolute;
+        z-index: 1;
+        bottom: calc(var(--top) + var(--edge) - 0.6rem);
+        left: 0;
+        flex-direction: column;
+        width: auto;
+        animation: leave linear both;
+        animation-timeline: --reel;
+        animation-range: entry 92% contain 12%;
+      }
+      .sites a {
+        font-size: var(--large);
+        letter-spacing: -0.028em;
+      }
+    }
+    @keyframes leave {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+    @keyframes grow {
+      from {
+        scale: 0.78;
+        translate: var(--aside, 11vw) 0;
+      }
+      to {
+        scale: var(--grown, 1.2);
+      }
+    }
+
+    /* The longer texts light up word by word, from when they are well in view
+       until their end reaches the middle. The people behind the projects appear
+       when their sentence has been read. Colour, because eighty words with an
+       opacity of their own would be eighty layers. */
+    .read {
+      view-timeline: --read;
+    }
+    .read :is(.word, .panel) {
+      --lit: calc(25svh + var(--at) * (100% - 90svh));
+      animation: light linear both;
+      animation-timeline: --read;
+      animation-range: cover var(--lit) cover calc(var(--lit) + 5%);
+    }
+    .read .panel {
+      animation-name: open-wide;
+    }
+    /* A link you point at can always be read. */
+    .read a:is(:hover, :focus-visible) .word {
+      animation: none;
+    }
+    @keyframes light {
+      from {
+        color: color-mix(in srgb, var(--ink) 42%, var(--ground));
+      }
+    }
+    @keyframes open-wide {
+      from {
+        clip-path: inset(0 100% 0 0 round 0.14em);
+      }
+      to {
+        clip-path: inset(0 round 0.14em);
+      }
+    }
+
+    /* Only the picture opens over the last one. Its words take over once it
+       has half of the frame. The scroll decides which words are shown, and
+       they finish changing by themselves, so they never stop halfway. */
+    @media (min-height: 30rem) {
+      .work {
+        clip-path: none;
+        animation: show linear;
+        animation-timeline: --work;
+        /* When the edge of the picture is in the middle of the frame. */
+        --half: calc(50% + (var(--credit) - var(--bar)) / 2);
+        animation-range: entry var(--half) exit var(--half);
+        --shown: 0;
+        /* Only the project whose words are shown can be pressed there. */
+        pointer-events: none;
+      }
+      .window {
+        pointer-events: auto;
+      }
+      .work:last-child {
+        animation-range: entry var(--half) exit 8%;
+      }
+      .scene {
+        height: 100%;
+        clip-path: inset(0);
+      }
+      .credit {
+        opacity: var(--shown);
+        translate: 0 calc((1 - var(--shown)) * 0.6rem);
+        transition:
+          opacity 0.28s var(--ease),
+          translate 0.28s var(--ease);
+      }
+    }
+    @keyframes show {
+      from,
+      to {
+        --shown: 1;
+        pointer-events: auto;
+      }
+    }
+    /* The camera steps back while a project is on the screen. */
+    .work img {
+      animation: settle linear both;
+      animation-timeline: --work;
+      animation-range: cover 0% cover 85%;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+---
+import { words } from "../copy";
+import { reel } from "../pictures";
+import Picture from "./Picture.astro";
+
+// A film with its button. It shows its first frame until it is near, plays
+// while it is in view (src/client/films.ts) and can always be stopped.
+interface Props {
+  /** The folder it is in: "home" or "work/smog". */
+  folder: string;
+  /** What the button calls it. */
+  name: string;
+  alt: string;
+  sizes?: string;
+}
+const { folder, name, alt, sizes } = Astro.props;
+const { play, pause } = words(Astro.locals.lang).film;
+const files = JSON.stringify(reel(folder));
+---
+<div class="film">
+  <div class="panel">
+    <Picture name={`${folder}/film`} {alt} {sizes} first />
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-files={files}></video>
+  </div>
+  <button class="playing" type="button" hidden data-play={`${play}: ${name}`} data-pause={`${pause}: ${name}`}>
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
+      <path class="bars" d="M4 3h3v10H4zM9 3h3v10H9z" />
+      <path class="arrow" d="M5 2.5v11l8-5.5z" />
+    </svg>
+  </button>
+</div>

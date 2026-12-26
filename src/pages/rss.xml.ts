@@ -1,26 +1,14 @@
 import type { APIRoute } from "astro";
 import { words } from "../copy";
+import { xml } from "../text";
 import { loadWriting } from "../writing";
 
-const xml = (text: string) =>
-  text.replace(
-    /[&<>"']/g,
-    (c) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&apos;",
-      })[c] ?? c,
-  );
-
-/** The essays as a feed. Each one is read on the homepage, so that is where its link leads. */
+/** The essays as a feed. They are written in English, so the links lead there. */
 export const GET: APIRoute = async ({ site, url }) => {
   const home = new URL("/", site ?? url).href;
-  const { essays } = await loadWriting(true);
+  const { essays } = await loadWriting("en");
   const items = essays.map((essay) => {
-    const link = `${home}#${essay.id}`;
+    const link = `${home}en${essay.path}`;
     return `    <item>
       <title>${xml(essay.title)}</title>
       <link>${link}</link>
@@ -37,7 +25,7 @@ export const GET: APIRoute = async ({ site, url }) => {
   <channel>
     <title>zias</title>
     <link>${home}</link>
-    <description>${xml(words(true).meta.description)}</description>
+    <description>${xml(words("en").meta.description)}</description>
     <atom:link href="${home}rss.xml" rel="self" type="application/rss+xml"/>
     <language>en</language>
 ${items.join("\n")}

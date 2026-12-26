@@ -1,0 +1,3 @@
+[test]
+# The tests in tests/ are for Playwright.
+root = "src"

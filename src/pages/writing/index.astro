@@ -1,0 +1,28 @@
+---
+import Sheet from "../../components/Sheet.astro";
+import { link, words } from "../../copy";
+import { loadWriting } from "../../writing";
+import "../../styles/reading.css";
+
+// Everything there is to read, newest first.
+const { lang } = Astro.locals;
+const copy = words(lang).writing;
+const { texts } = await loadWriting(lang);
+---
+<Sheet path="/writing" title={copy.title} description={copy.description}>
+  <header class="grid head reading">
+    <h1 class="title">{copy.title}</h1>
+    <p class="intro">{copy.intro}</p>
+  </header>
+  <ol class="grid texts">
+    {texts.map((text) => (
+      <li>
+        <a href={link(lang, text.path)}>
+          <h2 lang="en">{text.title}</h2>
+          <span class="small quiet">{text.meta}</span>
+          <p class="small quiet">{text.lead}</p>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Sheet>
