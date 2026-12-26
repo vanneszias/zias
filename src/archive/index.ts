@@ -143,6 +143,22 @@ export const archive: Piece[][] = [
   ],
   [
     {
+      image: "camp-lights",
+      alt: {
+        nl: "Lichtslingers voor een donkere bosrand, vlak na zonsondergang.",
+        en: "Strings of lights in front of a dark treeline, just after sunset.",
+      },
+    },
+    {
+      image: "camp-pallet",
+      alt: {
+        nl: "Lichtjes rond een pallet en een paal in het donker.",
+        en: "Small lights around a pallet and a pole in the dark.",
+      },
+    },
+  ],
+  [
+    {
       image: "bath-window",
       alt: {
         nl: "Hangplanten voor het raam van een badkamer, met planten in het bad.",
@@ -274,22 +290,6 @@ export const archive: Piece[][] = [
         at: [570, 695],
         arrow:
           "M552 728C506 708 500 600 493 472M470 503C478 492 486 481 493 469C503 479 513 488 524 496",
-      },
-    },
-  ],
-  [
-    {
-      image: "camp-lights",
-      alt: {
-        nl: "Lichtslingers voor een donkere bosrand, vlak na zonsondergang.",
-        en: "Strings of lights in front of a dark treeline, just after sunset.",
-      },
-    },
-    {
-      image: "camp-pallet",
-      alt: {
-        nl: "Lichtjes rond een pallet en een paal in het donker.",
-        en: "Small lights around a pallet and a pole in the dark.",
       },
     },
   ],

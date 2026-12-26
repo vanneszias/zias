@@ -242,42 +242,6 @@ button {
   display: none;
 }
 
-/* Footer */
-.foot {
-  row-gap: clamp(4rem, 8vw, 8rem);
-  margin-top: var(--space);
-  padding-block: clamp(3rem, 6vw, 6rem) var(--edge);
-}
-.foot .invite {
-  max-width: 18em;
-}
-.foot .mail {
-  display: inline-block;
-  margin-top: clamp(1.5rem, 3vw, 3rem);
-  margin-right: clamp(1.5rem, 3vw, 3rem);
-}
-.foot .copy {
-  min-height: 44px;
-  padding-inline: 0.25rem;
-}
-.foot .rows {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 3rem;
-}
-.foot ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(1.25rem, 2vw, 2.25rem);
-}
-.foot li,
-.foot li a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-
 @media (hover: hover) {
   .top a,
   .foot a {
@@ -297,14 +261,6 @@ button {
   }
   .top .progress {
     display: none;
-  }
-}
-@media (max-width: 480px) {
-  .foot .rows {
-    flex-direction: column-reverse;
-  }
-  .foot li:first-child:not(:has(a)) {
-    flex-basis: 100%;
   }
 }
 

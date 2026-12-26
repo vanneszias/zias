@@ -13,6 +13,7 @@ src/
   home/         the homepage film
   work/         one folder per case study: study.ts, its film, its pictures and maybe a Try.astro, a part to use
   archive/      the photos on the archive page, in rows
+  foot/         the evening behind the footer, made from one photo by films/lights.mjs
   contact/      what the contact form checks and the email it sends, and the photo beside it
   fonts/        Standard, and Reenie Beanie for the notes in the archive, with their licences
   copy.ts       every word of the interface in Dutch and English, and the addresses of both

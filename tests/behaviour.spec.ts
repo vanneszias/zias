@@ -287,6 +287,19 @@ test("a photo opens as large as the screen and closes in its place", async ({
   await expect(photos.nth(3)).toBeFocused();
 });
 
+test("the lights in the footer come on once it is in view", async ({
+  page,
+}) => {
+  await page.goto("/en/archive");
+  const evening = page.locator(".evening");
+  await expect(evening).toHaveAttribute("data-off");
+  await page.locator(".foot .rows").scrollIntoViewIfNeeded();
+  await expect(evening).not.toHaveAttribute("data-off");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(evening).not.toHaveAttribute("data-off");
+});
+
 test("a message is sent and answered on the page", async ({ page }) => {
   await page.goto("/en/contact");
   const send = page.getByRole("button", { name: "Send" });
