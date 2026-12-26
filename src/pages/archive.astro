@@ -33,11 +33,21 @@ const rows = archive.map((row) => {
   <div class="archive">
     {rows.map(({ pieces, width, total }, at) => (
       <div class="together" style={{ "--width": `${width}%` }}>
-        {pieces.map(({ image, alt, ratio }) => (
+        {pieces.map(({ image, alt, ratio, note }) => (
           <figure style={{ "--ratio": ratio.toFixed(3) }}>
             <button type="button" aria-haspopup="dialog">
               <Picture name={`archive/${image}`} alt={alt[lang]} sizes={`(max-width: 800px) 100vw, ${Math.ceil((ratio / total) * width)}vw`} first={at === 0} />
             </button>
+            {note && (
+              <svg class="pencil" viewBox={`0 0 1000 ${1000 / ratio}`} aria-hidden="true">
+                {note.mark && <path d={note.mark} />}
+                <path class="arrow" d={note.arrow} />
+              </svg>
+              <figcaption style={{ "--x": `${note.at[0] / 10}%`, "--y": `${(note.at[1] * ratio) / 10}%` }}>
+                <svg class="pencil" viewBox="0 0 40 40" aria-hidden="true"><path d="M35 33C20 34 11 24 10 6M3 14C5 11 8 8 10 5C13 8 16 11 19 13" /></svg>
+                <span>{note.text[lang]}</span>
+              </figcaption>
+            )}
           </figure>
         ))}
       </div>
