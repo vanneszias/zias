@@ -12,11 +12,17 @@ import "../styles/archive.css";
 const { lang } = Astro.locals;
 const copy = words(lang).archive;
 const rows = archive.map((row) => {
+  // How much of the page it takes, in percent.
+  const width = row.length > 1 ? 84 : 64;
   const pieces = row.map((piece) => {
     const { width, height } = picture(`archive/${piece.image}`);
     return { ...piece, ratio: width / height };
   });
-  return { pieces, total: pieces.reduce((sum, { ratio }) => sum + ratio, 0) };
+  return {
+    pieces,
+    width,
+    total: pieces.reduce((sum, { ratio }) => sum + ratio, 0),
+  };
 });
 ---
 <Sheet path="/archive" title={copy.title} description={copy.intro}>
@@ -25,12 +31,12 @@ const rows = archive.map((row) => {
     <p class="intro">{copy.intro}</p>
   </header>
   <div class="archive">
-    {rows.map(({ pieces, total }, at) => (
-      <div class="together">
+    {rows.map(({ pieces, width, total }, at) => (
+      <div class="together" style={{ "--width": `${width}%` }}>
         {pieces.map(({ image, alt, ratio }) => (
           <figure style={{ "--ratio": ratio.toFixed(3) }}>
             <button type="button" aria-haspopup="dialog">
-              <Picture name={`archive/${image}`} alt={alt[lang]} sizes={`(max-width: 800px) 100vw, ${Math.ceil((ratio / total) * 100)}vw`} first={at === 0} />
+              <Picture name={`archive/${image}`} alt={alt[lang]} sizes={`(max-width: 800px) 100vw, ${Math.ceil((ratio / total) * width)}vw`} first={at === 0} />
             </button>
           </figure>
         ))}

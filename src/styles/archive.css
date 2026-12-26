@@ -1,13 +1,22 @@
-/* The archive: photos in rows of equal height, on the same edges as the rest. */
+/* The archive: a photo, or two of the same height, with a part of the page left
+   open, on the right and on the left in turn. A whole photo fits the screen. */
 .archive {
   display: grid;
-  gap: var(--gutter);
+  gap: clamp(3rem, 9vw, 10rem);
   margin-top: clamp(2.5rem, 5vw, 5rem);
   padding-inline: var(--edge);
 }
 .together {
   display: flex;
-  gap: var(--gutter);
+  gap: clamp(3rem, 4.5vw, 5rem);
+}
+@media (min-width: 801px) {
+  .together {
+    width: var(--width);
+  }
+  .together:nth-child(even) {
+    justify-self: end;
+  }
 }
 .together figure {
   flex: var(--ratio) 1 0;
