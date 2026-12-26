@@ -1,5 +1,3 @@
-import type { ImageMetadata } from "astro";
-
 /**
  * One piece of text in both languages. Plain text, with three inline tags
  * allowed and nothing else: `<a>`, `<em>` and `<code>`.
@@ -9,30 +7,36 @@ export interface Text {
   en: string;
 }
 
-/** A capture of the real thing, stored beside the study that shows it. */
+/** A picture stored beside the study that shows it. */
 export interface Shot {
-  /** `import home from "./home.webp"`, from the study's own folder. */
-  image: ImageMetadata;
+  /** The file in the study's own folder, without `.webp`. */
+  image: string;
+  /** One of several equally wide pictures that lie side by side in the file: `[0, 4]`. */
+  part?: [index: number, of: number];
   /** What is in the picture, for someone who can't see it. */
   alt: Text;
   /** One line under the picture: what to look at, or where this lives. */
   caption?: Text;
-  /** `wide` is a desktop window, `tall` is a phone screen. */
-  shape: "wide" | "tall";
 }
 
 export type Block =
-  | { kind: "text"; text: Text }
-  /** One picture across the column. */
-  | { kind: "shot"; shot: Shot }
-  /** Two or three pictures side by side, usually phone screens. */
-  | { kind: "shots"; shots: Shot[] };
+  /** One picture across the page, or right up to the edges of the screen. */
+  | { kind: "shot"; shot: Shot; bleed?: boolean }
+  /** Pictures side by side, all equally high. */
+  | { kind: "row"; shots: Shot[] }
+  /** The project's own `Try.astro`, if it has one: a part of it to use here. */
+  | { kind: "try" };
 
 export interface Chapter {
   /** The anchor in the address, the same in both languages: `the-calendar`. */
   id: string;
   title: Text;
-  blocks: Block[];
+  /** One or two upright pictures beside the words, or the part to try. */
+  beside?: Shot[] | "try";
+  /** The paragraphs. Two short ones are usually enough. */
+  text: Text[];
+  /** What follows them. */
+  blocks?: Block[];
 }
 
 export interface Study {
@@ -48,9 +52,11 @@ export interface Study {
   ongoing?: boolean;
   /** Short label in lowercase. */
   kind: Text;
+  /** What it is in a few words, for the sentence on the homepage. */
+  made: Text;
   /** Short description for the list on the homepage and for search engines. */
   summary: Text;
-  /** The opening paragraph of the page. */
+  /** The opening of the story. */
   lead: Text;
   facts: {
     /** Who it was made for. */
@@ -60,6 +66,9 @@ export interface Study {
     /** Who else worked on it, when it wasn't a solo job. */
     team?: Text;
   };
-  cover: Shot;
+  /** The colour behind the film while it loads, taken from the film. */
+  ground: string;
+  /** What happens in the film, for someone who can't see it. */
+  film: Text;
   chapters: Chapter[];
 }

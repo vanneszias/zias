@@ -1,87 +1,79 @@
 ---
 import ExternalArrow from "../../components/ExternalArrow.astro";
 import Figure from "../../components/Figure.astro";
+import Film from "../../components/Film.astro";
+import Picture from "../../components/Picture.astro";
 import Sheet from "../../components/Sheet.astro";
 import { link, words } from "../../copy";
-import { loadPortfolio } from "../../work";
-import type { Text } from "../../work/types";
+import { studies } from "../../work";
+import { loadTry } from "../../work/try";
+import "../../styles/work.css";
 
-// One case study: what the project is, a few facts, then the story in
-// chapters with captures of the real thing between the paragraphs.
-const en = Astro.locals.en;
-const copy = words(en);
-const { essays, work } = await loadPortfolio(en);
-const at = work.findIndex((item) => item.study?.slug === Astro.params.slug);
-const study = work[at]?.study;
+// One case study. The film opens it, in the place its picture had on the
+// homepage. Its words are on the same first
+// screen: what it is, for whom, and what Zias did. Then the story in chapters.
+const { lang } = Astro.locals;
+const copy = words(lang).work;
+const at = studies.findIndex((item) => item.slug === Astro.params.slug);
+const study = studies[at];
 if (!study) return Astro.rewrite("/404");
-
-const t = (text: Text) => (en ? text.en : text.nl);
-const next = work[(at + 1) % work.length];
-const numbered = study.chapters.map((chapter, i) => ({
-  ...chapter,
-  number: String(i + 1).padStart(2, "0"),
-}));
-const facts = [
-  { label: copy.work.facts.client, value: t(study.facts.client) },
-  { label: copy.work.facts.role, value: t(study.facts.role) },
-  ...(study.facts.team
-    ? [{ label: copy.work.facts.team, value: t(study.facts.team) }]
-    : []),
-];
-const stops = [
-  { id: "top", label: copy.tools.start },
-  ...numbered.map((chapter) => ({
-    id: chapter.id,
-    label: chapter.number,
-    title: t(chapter.title),
-  })),
-  { id: "contact", label: copy.contact.title },
-];
+const next = studies[(at + 1) % studies.length];
+const { slug, facts } = study;
+const Try = loadTry(slug);
 ---
-<Sheet {en} path={work[at].path} {work} chapters={essays} title={study.name} description={t(study.summary)} {stops}>
-  <article class="study" aria-labelledby="study-title">
-    <header class="sheet study-head">
-      <a class="home" href={link(en, "", "#werk")}><span aria-hidden="true">←</span> {copy.work.back}</a>
-      <h1 id="study-title" class="title display">{study.name}</h1>
-      <p class="meta">{work[at].meta}</p>
-      <p class="lead" set:html={t(study.lead)} />
-      <dl class="facts">
-        {facts.map((fact) => (
-          <div>
-            <dt>{fact.label}</dt>
-            <dd set:html={fact.value} />
-          </div>
-        ))}
-        <div>
-          <dt>{copy.work.facts.where}</dt>
-          <dd><a href={study.slug === "zias" ? link(en) : study.url} rel="noopener">{study.address} <ExternalArrow /></a></dd>
-        </div>
+<Sheet path={`/work/${slug}`} title={study.name} description={study.summary[lang]}>
+  <article>
+    <div class="cover" style={{ "--panel": study.ground, "--name": slug }}>
+      <Film folder={`work/${slug}`} name={study.name} alt={study.film[lang]} sizes="(max-width: 800px) 178vw, 100vw" />
+    </div>
+    <header class="grid head">
+      <h1 style={{ "--name": `${slug}-name` }}>{study.name}</h1>
+      <p class="lead" set:html={study.lead[lang]} />
+      <dl class="facts small">
+        <div><dt class="quiet">{copy.facts.client}</dt><dd set:html={facts.client[lang]} /></div>
+        <div><dt class="quiet">{copy.facts.role}</dt><dd set:html={facts.role[lang]} /></div>
+        {facts.team && <div><dt class="quiet">{copy.facts.team}</dt><dd set:html={facts.team[lang]} /></div>}
+        <div><dt class="quiet">{copy.facts.where}</dt><dd><a class="link" href={study.url} rel="noopener">{study.address} <ExternalArrow /></a></dd></div>
       </dl>
     </header>
-    <div class="sheet study-cover">
-      <Figure shot={study.cover} {en} first />
-    </div>
-    {numbered.map((chapter) => (
-      <section class="sheet chapter" id={chapter.id} aria-labelledby={`${chapter.id}-title`}>
-        <h2 class="heading" id={`${chapter.id}-title`}><span class="n" aria-hidden="true">{chapter.number}</span>{t(chapter.title)}</h2>
-        {chapter.blocks.map((block) =>
-          block.kind === "text" ? (
-            <p class="text" set:html={t(block.text)} />
-          ) : block.kind === "shot" ? (
-            <Figure shot={block.shot} {en} />
+    {study.chapters.map(({ id, title, beside, text, blocks }) => (
+      <section class:list={["grid section chapter", { split: beside }]} {id}>
+        <div class="words">
+          <h2 class="large rise">{title[lang]}</h2>
+          <div class="text">
+            {text.map((paragraph) => <p class="rise" set:html={paragraph[lang]} />)}
+          </div>
+        </div>
+        {beside === "try" ? (
+          <div class="beside">{Try && <Try />}</div>
+        ) : beside && (
+          <div class="beside">
+            {beside.map((shot) => <Figure {slug} {shot} sizes={`(max-width: 800px) 100vw, ${50 / beside.length}vw`} />)}
+          </div>
+        )}
+        {blocks?.map((block) =>
+          block.kind === "shot" ? (
+            <Figure {slug} shot={block.shot} bleed={block.bleed} />
+          ) : block.kind === "row" ? (
+            <div class:list={["shots", { many: block.shots.length > 2 }]}>
+              {block.shots.map((shot) => <Figure {slug} {shot} sizes={`(max-width: 800px) 100vw, ${120 / block.shots.length}vw`} />)}
+            </div>
           ) : (
-            <div class="shots">{block.shots.map((shot) => <Figure {shot} {en} />)}</div>
+            Try && <Try />
           ),
         )}
       </section>
     ))}
-    {next.path !== work[at].path && (
-      <nav class="sheet onward" aria-label={copy.work.next}>
-        <a href={link(en, next.path)}>
-          <span class="label">{copy.work.next}</span>
-          <span class="name" lang={next.lang}>{next.name} <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-      </nav>
-    )}
+    <nav class="section next" aria-label={copy.next}>
+      <a href={link(lang, `/work/${next.slug}`)} data-slug={next.slug}>
+        <div class="grid">
+          <span class="small quiet">{copy.next}</span>
+          <span class="title">{next.name}</span>
+        </div>
+        <div class="panel" style={{ "--panel": next.ground }}>
+          <Picture name={`work/${next.slug}/wide`} tall={`work/${next.slug}/tall`} />
+        </div>
+      </a>
+    </nav>
   </article>
 </Sheet>

@@ -1,10 +1,4 @@
 import type { Study } from "../types";
-import finder from "./finder.webp";
-import home from "./home.webp";
-import phoneAddress from "./phone-address.webp";
-import phoneRegister from "./phone-register.webp";
-import regions from "./regions.webp";
-import steps from "./steps.webp";
 
 const study: Study = {
   slug: "stay-close",
@@ -12,17 +6,18 @@ const study: Study = {
   url: "https://www.stayclose.care",
   address: "stayclose.care",
   year: "2026",
-  kind: {
-    nl: "platform en website",
-    en: "platform and website",
+  kind: { nl: "platform en website", en: "platform and website" },
+  made: {
+    nl: "en een platform voor een bed dicht bij het ziekenhuis.",
+    en: "and a platform that finds you a bed near the hospital.",
   },
   summary: {
-    nl: "Via Stay Close vinden mantelzorgers een bed bij een gastgezin in de buurt van het ziekenhuis.",
-    en: "Stay Close helps carers find a room with a host family near the hospital.",
+    nl: "Platform waarop je een bed vindt bij een gastgezin, vlak bij het ziekenhuis waar je familielid ligt.",
+    en: "A platform for finding a bed with a host family, close to the hospital where your relative is staying.",
   },
   lead: {
-    nl: "Als iemand die je graag ziet in het ziekenhuis ligt, wil je soms gewoon in de buurt blijven slapen. Samen met Statik en The Kind Kids werkte ik aan een plek waar mantelzorgers en gastgezinnen mekaar vinden.",
-    en: "When someone you love is in hospital, sometimes you just want to stay close by overnight. I worked with Statik and The Kind Kids on a way for carers to find a spare room with a local family.",
+    nl: "Lig je in een ziekenhuis ver van huis, dan kan je familie niet elke dag op en neer. Stay Close zoekt voor hen een bed bij een gastgezin in de buurt. In mijn job bij The Kind Kids bouwde ik samen met collega’s het platform en de website.",
+    en: "When you’re in a hospital far from home, your family can’t travel up and down every day. Stay Close finds them a bed with a host family nearby. I built the platform and the website with my colleagues, in my job at The Kind Kids.",
   },
   facts: {
     client: {
@@ -34,128 +29,90 @@ const study: Study = {
       en: "Platform and website development",
     },
     team: {
-      nl: "Statik en The Kind Kids",
-      en: "Statik and The Kind Kids",
+      nl: "Collega’s van The Kind Kids, waar ik werk",
+      en: "Colleagues at The Kind Kids, where I work",
     },
   },
-  cover: {
-    image: home,
-    shape: "wide",
-    alt: {
-      nl: "Een lange keukentafel en de titel ‘Een bed vlak bij het ziekenhuis.’ Daaronder kan je een bed zoeken of een kamer aanbieden.",
-      en: "A long kitchen table under the heading ‘A bed near the hospital’, with options to find a bed or offer a room.",
-    },
+  ground: "#1b1f22",
+  film: {
+    nl: "De camera begint aan een keukentafel, gaat door het raam naar buiten en toont het huis in de schemering. Het wordt nacht en het huis wordt een van de vele lichtjes rond Gent, Antwerpen en Leuven.",
+    en: "The camera starts at a kitchen table, leaves through the window and shows the house at dusk. Night falls, and the house becomes one of many lights around Ghent, Antwerp and Leuven.",
   },
   chapters: [
     {
-      id: "what-it-is",
+      id: "finding-a-host-family",
       title: {
-        nl: "Op wandelafstand",
-        en: "Within walking distance",
+        nl: "Zoeken begint bij het ziekenhuis",
+        en: "The search starts with the hospital",
       },
-      blocks: [
+      beside: [
         {
-          kind: "text",
-          text: {
-            nl: "Hoe ver is het van de voordeur van je gastgezin tot aan het ziekenhuis? Kies de campus waar je moet zijn en geef aan welke nachten je wil blijven. Bij elk gezin dat dan plaats heeft, zie je hoelang je onderweg bent.",
-            en: "How long will it take to get from your host’s front door to the hospital? Choose the hospital campus and the nights you need. You’ll see the journey time for each family with a room available.",
+          image: "search",
+          alt: {
+            nl: "Een stuk van de site: ‘In de buurt van Campus Gasthuisberg. Er wonen gastgezinnen op wandelafstand.’",
+            en: "A part of the site, in Dutch: ‘Near Campus Gasthuisberg. There are host families within walking distance.’",
           },
         },
+      ],
+      text: [
+        {
+          nl: "Wie hier zoekt, heeft al veel aan zijn hoofd. De eerste stap is daarom één vraag: in welk ziekenhuis moet je zijn? Je ziet meteen of er gastgezinnen op wandelafstand wonen.",
+          en: "People who come here have a lot on their minds already. So the first step is a single question: which hospital do you need to be near? You see right away whether there are host families within walking distance.",
+        },
+        {
+          nl: "Daarna lees je wat een gezin over zichzelf vertelt en stuur je een bericht. Je legt pas iets vast als het voor jullie allebei goed voelt.",
+          en: "Then you read what a family says about themselves and send them a message. Nothing is booked until it feels right to both of you.",
+        },
+      ],
+      blocks: [
         {
           kind: "shot",
+          bleed: true,
           shot: {
-            image: finder,
-            shape: "wide",
+            image: "house",
             alt: {
-              nl: "In het zoekveld staat Campus Gasthuisberg. Daaronder verschijnt ‘Er wonen gastgezinnen op wandelafstand.’",
-              en: "The hospital search shows Campus Gasthuisberg and a message that host families live within walking distance.",
-            },
-            caption: {
-              nl: "Van bij sommige gezinnen kan je te voet naar Gasthuisberg.",
-              en: "Some hosts live a short walk from Gasthuisberg in Leuven.",
+              nl: "Een laag houten huis in de schemering. Achter de ramen brandt warm licht.",
+              en: "A low wooden house at dusk, with warm light in the windows.",
             },
           },
         },
       ],
     },
     {
-      id: "request-to-stay",
+      id: "for-host-families",
       title: {
-        nl: "Eerst even kennismaken",
-        en: "Getting to know your hosts",
+        nl: "Een gastgezin beslist zelf",
+        en: "Host families stay in charge",
       },
-      blocks: [
+      text: [
         {
-          kind: "text",
-          text: {
-            nl: "Bij je aanvraag kan je een berichtje sturen. Misschien weet je nog niet hoe laat je ’s avonds aan de deur zal staan. Jij en het gastgezin kunnen dat eerst bespreken. Zodra het gezin toezegt, krijg je het adres en kan je je verblijf bevestigen en online betalen.",
-            en: "You can send a note with your request. You might be unsure what time you’ll arrive in the evening, for instance. You and the family can talk that through first. Once they agree to host you, you get the address and can confirm and pay online.",
-          },
+          nl: "Gastgezinnen gebruiken hetzelfde platform van de andere kant. Ze kiezen wanneer hun kamer vrij is en beslissen over elke aanvraag.",
+          en: "Host families use the same platform from the other side. They choose when their room is free and decide on every request.",
         },
         {
-          kind: "shot",
-          shot: {
-            image: steps,
-            shape: "wide",
-            alt: {
-              nl: "Drie stappen op de startpagina. Je zoekt een slaapplek, maakt kennis met het gezin en gaat er logeren.",
-              en: "Three steps on the homepage show how to find a room, meet the family and stay with them.",
-            },
-            caption: {
-              nl: "Je kan dat in het Nederlands, Frans of Engels doen.",
-              en: "Guests and hosts can use Dutch, French or English.",
-            },
-          },
+          nl: "Niet elk huis ligt dicht genoeg bij een ziekenhuis. Dat kan je op de site nakijken nog voor je een account maakt.",
+          en: "Not every home is close enough to a hospital. You can check that on the site before you create an account.",
         },
       ],
     },
     {
       id: "region-by-region",
-      title: {
-        nl: "Een kamer over?",
-        en: "Have a spare room?",
-      },
+      title: { nl: "Een kaart zonder adressen", en: "A map without addresses" },
+      text: [
+        {
+          nl: "Stay Close begon in Leuven en is nu ook actief in Gent en Antwerpen. Op de kaart is elke regio een groep lichtjes. Die staan niet op de plek waar de gezinnen wonen, want adressen blijven privé.",
+          en: "Stay Close began in Leuven and is now active in Ghent and Antwerp too. On the map, each region is a cluster of lights. They don’t mark where the families live, because addresses stay private.",
+        },
+      ],
       blocks: [
         {
-          kind: "text",
-          text: {
-            nl: "Als gastgezin wil je waarschijnlijk eerst weten of je dicht genoeg bij een ziekenhuis woont. Dat kan je met je adres nakijken nog voor je een account maakt.",
-            en: "If you’re thinking of hosting, you’ll want to know whether you live close enough to a hospital. Enter your address to check before you create an account.",
-          },
-        },
-        {
-          kind: "shots",
-          shots: [
-            {
-              image: phoneRegister,
-              shape: "tall",
-              alt: {
-                nl: "Bij de registratie kan je kiezen voor ‘Ik zoek een slaapplek’ of ‘Ik wil gastgezin worden’.",
-                en: "Two ways to sign up, as a guest looking for a bed or as a host family.",
-              },
-            },
-            {
-              image: phoneAddress,
-              shape: "tall",
-              alt: {
-                nl: "Een zoekveld waarin je als gastgezin je adres kan opzoeken.",
-                en: "An address field for checking how close you live to a hospital.",
-              },
-            },
-          ],
-        },
-        {
           kind: "shot",
+          bleed: true,
           shot: {
-            image: regions,
-            shape: "wide",
+            image: "lights",
             alt: {
-              nl: "Rond Gent, Antwerpen en Leuven staan groepjes lichtpuntjes op een donkerblauwe kaart.",
-              en: "Clusters of lights around Ghent, Antwerp and Leuven on a dark blue map.",
-            },
-            caption: {
-              nl: "De lichtjes tonen in welke regio’s Stay Close actief is. De adressen van de gezinnen blijven privé.",
-              en: "The lights show the regions where Stay Close is active. The families’ addresses stay private.",
+              nl: "Warme lichtjes rond Gent, Antwerpen en Leuven op een donkerblauwe nacht.",
+              en: "Warm lights around Ghent, Antwerp and Leuven against a dark blue night.",
             },
           },
         },

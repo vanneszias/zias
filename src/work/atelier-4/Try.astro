@@ -1,0 +1,145 @@
+---
+import Picture from "../../components/Picture.astro";
+
+// Choose a city, and the four blocks turn to its colours. The pictures are
+// the city pages themselves; each block shows a quarter of one.
+const english = Astro.locals.lang === "en";
+const cities = [
+  ["gent", english ? "Ghent" : "Gent", "#1e4a3a", "#ff5b1f"],
+  ["antwerpen", english ? "Antwerp" : "Antwerpen", "#b3321c", "#7cc0ff"],
+  ["leuven", "Leuven", "#2236c9", "#ffb000"],
+  ["brussel", english ? "Brussels" : "Brussel", "#5a2346", "#00a86b"],
+  ["mechelen", "Mechelen", "#00675e", "#c8e000"],
+];
+const label = english ? "Choose a city" : "Kies een stad";
+const ask = english ? "Your city here?" : "Jouw stad hier?";
+const chosen = "leuven";
+---
+<div class="try cities">
+  <fieldset>
+    <legend class="unseen">{label}</legend>
+    {cities.map(([slug, name]) => (
+      <label class="large"><input type="radio" name="city" value={slug} checked={slug === chosen} /><span>{name}</span></label>
+    ))}
+    <a class="large" href="https://ateliervier.be/doe-mee" rel="noopener">{ask}</a>
+  </fieldset>
+  <div class="blocks" aria-hidden="true">
+    {[0, 1, 2, 3].map((part) => (
+      <div class="block" style={{ "--x": part % 2, "--y": part >> 1, "--turn": part }}>
+        {cities.map(([slug, , color, accent]) => (
+          <div data-city={slug} style={{ background: part === 1 ? accent : color }}><Picture name={`work/atelier-4/city-${slug}`} sizes="(max-width: 800px) 100vw, 66vw" /></div>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .cities {
+    --panel: #fafbfb;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--inset);
+    align-items: center;
+    color: #1e1a1d;
+  }
+  fieldset {
+    display: grid;
+    justify-items: start;
+    gap: 0.15em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  label,
+  fieldset a {
+    padding-block: 0.12em;
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+  label span {
+    color: #6d6669;
+    transition: color 0.25s;
+  }
+  label:hover span,
+  :checked + span {
+    color: #1e1a1d;
+  }
+  :checked + span {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  :focus-visible + span,
+  fieldset a:focus-visible {
+    outline: 2px solid #1e1a1d;
+    outline-offset: 4px;
+  }
+  fieldset a {
+    margin-top: 0.5em;
+    padding: 0.25em 0.5em;
+    border: 1.5px dashed #57504f;
+    white-space: nowrap;
+  }
+  .blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(4px, 0.6vw, 10px);
+  }
+  .block {
+    position: relative;
+    aspect-ratio: 1000 / 640;
+    overflow: hidden;
+  }
+  .block > div {
+    position: absolute;
+    inset: 0;
+    /* Not there until it is chosen, so its picture isn't fetched either. The
+       city before stays until the new one covers it. */
+    display: none;
+    transition: display 1s allow-discrete;
+  }
+  .block :global(img) {
+    position: absolute;
+    left: calc(var(--x) * -100%);
+    top: calc(var(--y) * -100%);
+    width: 200%;
+    max-width: none;
+    height: 200%;
+  }
+  .cities:has([value="gent"]:checked) [data-city="gent"],
+  .cities:has([value="antwerpen"]:checked) [data-city="antwerpen"],
+  .cities:has([value="leuven"]:checked) [data-city="leuven"],
+  .cities:has([value="brussel"]:checked) [data-city="brussel"],
+  .cities:has([value="mechelen"]:checked) [data-city="mechelen"] {
+    z-index: 1;
+    display: block;
+    clip-path: inset(0);
+    transition: clip-path 0.6s cubic-bezier(0.6, 0, 0.15, 1)
+      calc(var(--turn) * 80ms);
+    @starting-style {
+      clip-path: inset(100% 0 0);
+    }
+  }
+  @media (max-width: 800px) {
+    .cities {
+      grid-template-columns: 1fr;
+    }
+    fieldset {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3em 0.9em;
+      order: 1;
+    }
+    fieldset a {
+      margin-top: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cities .block > div {
+      transition: none !important;
+    }
+  }
+</style>

@@ -1,32 +1,25 @@
 ---
 import { link, words } from "../copy";
-import jost from "../fonts/jost.woff2?url";
 import standard from "../fonts/standard-book.woff2?url";
-import type { Work } from "../work";
 import Foot from "./Foot.astro";
-import type { Stop } from "./Studio.astro";
-import Studio from "./Studio.astro";
-import "../styles/layout.css";
-import "../styles/motion.css";
+import "../styles/base.css";
 
-// The page around every page: head, column lines, menu and footer.
+// The page around every page: head, header and footer.
 interface Props {
-  en: boolean;
-  work: Work;
   /** This page's path under the site, empty on the homepage. */
   path?: string;
   title?: string;
   description?: string;
-  chapters: { id: string; number: string; title: string }[];
-  /** The places a reader can step between on this page, in order. */
-  stops?: Stop[];
-  /** A page with a chapter list of its own leaves the margin empty. */
-  rail?: boolean;
+  /** How long a text takes to read, for the progress in the header. */
+  minutes?: number;
   /** A page that search engines should leave alone, like the one for a wrong address. */
   hidden?: boolean;
 }
-const { en, path = "", work, chapters, stops, rail, hidden } = Astro.props;
-const copy = words(en);
+const { path = "", hidden, minutes } = Astro.props;
+const { lang } = Astro.locals;
+const copy = words(lang);
+const other = lang === "en" ? "nl" : "en";
+const here = link(lang, path);
 const title = Astro.props.title
   ? `${Astro.props.title} · zias`
   : copy.meta.title;
@@ -34,64 +27,80 @@ const description = Astro.props.description || copy.meta.description;
 // Addresses in the head are complete, and always those of the live site.
 const absolute = (address: string) =>
   new URL(address, Astro.site ?? Astro.url).href;
-// The palette in sixteen pixels: cobalt, vermilion and a black strip under them.
-const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#123fca" d="M0 0h16v24H0z"/><path fill="#f53621" d="M16 0h16v24H16z"/><path fill="#101011" d="M0 24h32v8H0z"/></svg>`;
+// The name in Standard Bold, drawn, so no page has to fetch a font for a word.
+const name =
+  "M104 0V-203L596 -872H123V-1069H893V-866L403 -197H924V0ZM1114 -1278V-1573H1409V-1278ZM1121 0V-1069H1403V0ZM1568 -287Q1568 -340 1583 -384Q1597 -429 1621 -462Q1645 -494 1681 -520Q1717 -546 1754 -564Q1790 -581 1838 -594Q1886 -607 1926 -614Q1965 -621 2014 -626Q2063 -631 2095 -632Q2126 -634 2166 -636Q2184 -637 2192 -637V-745Q2192 -820 2150 -858Q2108 -897 2037 -897Q1960 -897 1918 -856Q1875 -816 1875 -737H1598Q1598 -783 1610 -828Q1622 -874 1653 -923Q1684 -972 1731 -1009Q1778 -1046 1856 -1070Q1933 -1094 2031 -1094Q2120 -1094 2197 -1072Q2274 -1051 2335 -1010Q2395 -968 2430 -900Q2465 -831 2465 -743V-311Q2465 -243 2485 -222Q2505 -201 2559 -201L2610 -205V10Q2602 25 2506 25Q2379 25 2312 -27Q2245 -79 2215 -166Q2197 -95 2115 -35Q2033 25 1902 25Q1745 25 1657 -66Q1568 -156 1568 -287ZM1844 -287Q1844 -235 1881 -206Q1917 -178 1979 -178Q2064 -178 2128 -257Q2192 -336 2192 -467V-479Q2134 -477 2091 -472Q2047 -468 1998 -456Q1949 -443 1918 -423Q1886 -403 1865 -368Q1844 -334 1844 -287ZM2641 -338H2911Q2915 -172 3114 -172Q3276 -172 3276 -281Q3276 -323 3255 -352Q3235 -382 3200 -398Q3166 -415 3120 -426Q3075 -438 3025 -448Q2976 -458 2926 -470Q2877 -482 2831 -505Q2786 -528 2751 -560Q2717 -593 2696 -648Q2676 -702 2676 -774Q2676 -911 2786 -1002Q2897 -1094 3073 -1094Q3177 -1094 3257 -1069Q3337 -1044 3382 -1008Q3427 -972 3456 -924Q3485 -875 3495 -837Q3505 -799 3507 -762H3224Q3224 -825 3188 -863Q3152 -901 3079 -901Q3029 -901 2989 -874Q2950 -847 2950 -799Q2950 -752 2983 -724Q3016 -696 3068 -682Q3120 -669 3183 -658Q3247 -647 3310 -626Q3374 -606 3426 -572Q3478 -538 3511 -470Q3544 -402 3544 -305Q3544 -162 3424 -68Q3304 25 3110 25Q3021 25 2948 10Q2876 -4 2828 -27Q2780 -50 2744 -83Q2708 -116 2689 -148Q2670 -180 2658 -218Q2647 -256 2644 -282Q2641 -309 2641 -338Z";
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0a0a0a"/><path fill="#f5f5f5" d="M9 9h14v3.6L14 20h9v3.5H9v-3.6l9-7.4H9z"/></svg>`;
 ---
 <!doctype html>
-<html lang={en ? "en" : "nl"} id="top" data-lines="off">
+<html {lang} id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" data-own="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#101011" data-own="#101011" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0a0a0a" />
     {hidden ? (
       <meta name="robots" content="noindex" />
     ) : (
       <>
-        <link rel="canonical" href={absolute(link(en, path))} />
-        <link rel="alternate" hreflang="nl" href={absolute(link(false, path))} />
-        <link rel="alternate" hreflang="en" href={absolute(link(true, path))} />
-        <link rel="alternate" hreflang="x-default" href={absolute(link(false, path))} />
-        <meta property="og:url" content={absolute(link(en, path))} />
+        <link rel="canonical" href={absolute(here)} />
+        <link rel="alternate" hreflang="nl" href={absolute(link("nl", path))} />
+        <link rel="alternate" hreflang="en" href={absolute(link("en", path))} />
+        <link rel="alternate" hreflang="x-default" href={absolute(link("nl", path))} />
+        <meta property="og:url" content={absolute(here)} />
       </>
     )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="zias" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content={en ? "en_GB" : "nl_BE"} />
+    <meta property="og:locale" content={lang === "en" ? "en_GB" : "nl_BE"} />
     <meta property="og:image" content={absolute("/og.png")} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={`data:image/svg+xml,${encodeURIComponent(icon)}`} />
     <link rel="alternate" type="application/rss+xml" title="zias" href="/rss.xml" />
-    <link rel="preload" as="font" type="font/woff2" href={jost} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={standard} crossorigin />
     <script is:inline>
-      // Restore preferences before first paint. Only the first visit shows the grid briefly.
+      // After a language switch the page stays where it was and only the words change.
       try {
-        const root = document.documentElement;
-        const theme = localStorage.getItem("theme");
-        if (theme === "dark" || theme === "light") root.dataset.theme = theme;
-        const lines = localStorage.getItem("lines");
-        if (lines === "on") root.dataset.lines = "on";
-        else if (lines === null && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          // A link followed during the preview should also open without lines.
-          localStorage.setItem("lines", "off");
-          root.dataset.lines = "preview";
+        const before = sessionStorage.getItem("language");
+        if (before) {
+          sessionStorage.removeItem("language");
+          document.documentElement.dataset.switched = before;
+          addEventListener("pagereveal", ({ viewTransition }) => {
+            viewTransition?.ready.catch(() => {});
+            viewTransition?.skipTransition();
+          });
         }
-      } catch { /* Without storage, start with a clear page. */ }
+      } catch { /* Without storage it is an ordinary page load. */ }
     </script>
   </head>
   <body>
     <a class="skip" href="#content">{copy.skip}</a>
-    <Studio {en} {path} {chapters} {work} {stops} {rail} />
+    <header class="top">
+      <a class="name" href={link(lang)} aria-label="zias">
+        <svg viewBox="60 -1600 3500 1640" aria-hidden="true"><path d={name} /></svg>
+      </a>
+      {minutes && (
+        <p class="progress quiet" data-minutes={minutes} aria-hidden="true">
+          <b></b><i>//////////</i> {copy.writing.left[0]} <span>{minutes}</span> {copy.writing.left[1]}
+        </p>
+      )}
+      <a href={link(lang, "", "#werk")} data-word>{copy.work.title}</a>
+      <a href={link(lang, "/writing")} data-word>{copy.writing.title}</a>
+      <a href={link(lang, "/archive")} data-word>{copy.archive.title}</a>
+      <a href="#contact">{copy.contact.title}</a>
+      <a class="language" href={link(other, path)} lang={other} hreflang={other} aria-label={copy.other.label} data-word>{copy.other.short}</a>
+    </header>
     <main id="content">
       <slot />
     </main>
-    <Foot {en} />
+    <Foot />
+    <script>
+      import "../client";
+    </script>
   </body>
 </html>

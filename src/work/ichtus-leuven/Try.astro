@@ -1,0 +1,99 @@
+---
+// The first questions on the site of Ichtus, with their answers.
+const questions =
+  Astro.locals.lang === "en"
+    ? [
+        [
+          "Can I come on my own?",
+          "Absolutely, you are always welcome. Send us an email or a message on Instagram if you would like someone to meet you when you arrive.",
+        ],
+        [
+          "Do I need to be a Christian to come?",
+          "No, you do not. Faith is at the centre, but everyone is welcome to join in.",
+        ],
+        [
+          "What do we do during a WILD?",
+          "On a WILD evening we do something relaxed with the whole group, such as bowling, ice skating, a quiz, and so on.",
+        ],
+      ]
+    : [
+        [
+          "Kan ik alleen komen?",
+          "Zeker, je bent altijd welkom. Stuur ons een mailtje of een berichtje via Instagram als je het fijn vindt dat iemand je bij aankomst opvangt.",
+        ],
+        [
+          "Moet ik christen zijn om te komen?",
+          "Nee, dat hoeft niet. Het geloof staat centraal, maar iedereen is welkom om aan te sluiten.",
+        ],
+        [
+          "Wat doen we tijdens een WILD?",
+          "Op een WILD-avond doen we iets gezelligs met heel de groep, denk aan bowlen, schaatsen, een quiz, etc.",
+        ],
+      ];
+---
+<div class="try questions">
+  {questions.map(([question, answer], i) => (
+    <details name="ichtus" open={!i}>
+      <summary class="large">{question}</summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .questions {
+    --panel: #d5e8f5;
+    color: #1d2a63;
+    interpolate-size: allow-keywords;
+  }
+  details {
+    border-bottom: 1px solid #1d2a63;
+  }
+  details:first-child {
+    margin-top: calc(var(--inset) * -0.6);
+  }
+  details:last-child {
+    border: 0;
+    margin-bottom: calc(var(--inset) * -0.6);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: clamp(1rem, 1.6vw, 1.75rem);
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "+";
+    align-self: start;
+    flex: none;
+    width: 1em;
+    text-align: center;
+    transition: rotate 0.3s var(--ease);
+  }
+  [open] summary::after {
+    rotate: 45deg;
+  }
+  summary:focus-visible {
+    outline-color: #1d2a63;
+  }
+  details p {
+    max-width: 32em;
+    padding-bottom: clamp(1.25rem, 2vw, 2.25rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.4s var(--ease),
+        content-visibility 0.4s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+</style>

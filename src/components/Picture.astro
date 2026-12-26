@@ -1,0 +1,34 @@
+---
+import { picture } from "../pictures";
+
+// One picture, in the size this screen needs. Every browser the site is made
+// for reads AVIF; the webp is there for the ones that don't.
+interface Props {
+  /** Its place under src, like "work/smog/sign". */
+  name: string;
+  /** Another picture for upright screens, cropped for a phone. */
+  tall?: string;
+  alt?: string;
+  /** How wide it is on the page, for the browser to choose by. */
+  sizes?: string;
+  /** Whether it is on the first screen. */
+  first?: boolean;
+}
+const { name, tall, alt = "", sizes = "100vw", first } = Astro.props;
+const { avif, webp, width, height } = picture(name);
+const upright = tall && picture(tall);
+---
+<picture>
+  {upright && <source media="(max-aspect-ratio: 1)" type="image/avif" srcset={upright.avif} {sizes} />}
+  {upright && <source media="(max-aspect-ratio: 1)" srcset={upright.webp} />}
+  <source type="image/avif" srcset={avif} {sizes} />
+  <img
+    src={webp}
+    {width}
+    {height}
+    {alt}
+    loading={first ? "eager" : "lazy"}
+    fetchpriority={first ? "high" : undefined}
+    decoding="async"
+  />
+</picture>

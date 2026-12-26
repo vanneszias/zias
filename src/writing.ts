@@ -1,32 +1,17 @@
 import { getEmDashCollection } from "emdash";
-import { words } from "./copy";
+import { type Lang, words } from "./copy";
 
-/** The post that gets a page of its own instead of a place on the homepage. */
+/** The post that gets an address of its own instead of one under /writing. */
 const THESIS = "thesis";
 
-/** A heading's text as an anchor, for the chapter list of a long page. */
-export const anchor = (text: string) =>
-  text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-/** The plain text of a Portable Text block. */
-export const plain = (block: object) =>
-  ((block as { children?: { text?: string }[] }).children ?? [])
-    .map((child) => child.text ?? "")
-    .join("");
-
-/** The essays read on the homepage, newest first, and the thesis. */
-export async function loadWriting(english: boolean) {
-  const copy = words(english).writing;
+/** The essays, newest first, the thesis, and a list of them all. */
+export async function loadWriting(lang: Lang) {
+  const { writing: copy, thesis: about } = words(lang);
   const { entries } = await getEmDashCollection("posts", {
-    limit: 50,
     orderBy: { published_at: "desc" },
   });
   const posts = entries.filter((post) => post.id !== THESIS);
-  const essays = posts.map((post, index) => {
+  const essays = posts.map((post) => {
     // What kind of piece it is: the most specific category it carries.
     const kinds = post.data.terms?.category ?? [];
     const kind =
@@ -35,19 +20,27 @@ export async function loadWriting(english: boolean) {
     const minutes = post.data.read_time && `${post.data.read_time} min`;
     return {
       id: post.id,
-      // Numbered in the order they were written, so a new post never renumbers the old ones.
-      number: String(posts.length - index).padStart(2, "0"),
+      path: `/writing/${post.id}`,
       title: post.data.title,
       meta: [label, minutes].filter(Boolean).join(" · "),
+      minutes: post.data.read_time,
       excerpt: post.data.excerpt,
       lead: copy.leads[post.id] ?? post.data.excerpt,
-      leadLang: copy.leads[post.id] ? "nl" : "en",
       published: post.data.publishedAt,
       content: post.data.content,
     };
   });
-  return {
-    essays,
-    thesis: entries.find((post) => post.id === THESIS),
-  };
+  const thesis = entries.find((post) => post.id === THESIS);
+  // What a list of texts shows: the essays, and the thesis at the end.
+  const texts = essays.map(({ path, title, meta, lead }) => {
+    return { path, title, meta, lead };
+  });
+  if (thesis)
+    texts.push({
+      path: `/${THESIS}`,
+      title: thesis.data.title,
+      meta: about.kind,
+      lead: about.description,
+    });
+  return { essays, thesis, texts };
 }

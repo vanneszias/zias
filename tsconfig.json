@@ -1,9 +1,14 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "types": ["bun"]
+  },
   "include": [
     "src",
     ".astro/types.d.ts",
     ".cloudflare/types/index.d.ts",
-    "emdash-env.d.ts"
+    "emdash-env.d.ts",
+    "tests",
+    "playwright.config.ts"
   ]
 }

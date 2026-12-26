@@ -1,0 +1,176 @@
+---
+import Picture from "../../components/Picture.astro";
+import { signs } from "./search";
+
+// Look up a sign, the way the app does it, with nine of its signs.
+const files = import.meta.glob<string>("./signs/*.mp4", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+const english = Astro.locals.lang === "en";
+const copy = english
+  ? {
+      label: "Look up a word in Dutch",
+      try: "Try",
+      none: "That one isn’t among these nine. The app has nearly five hundred.",
+      play: "Play the sign again",
+    }
+  : {
+      label: "Zoek een woord",
+      try: "Probeer",
+      none: "Die zit niet bij deze negen. In de app staan er bijna vijfhonderd.",
+      play: "Speel het gebaar opnieuw af",
+    };
+const examples = ["camion", "vlindr", "poes", "thuis", "gelukkig"];
+const found = signs[0];
+---
+<div class="try look-up" data-none={copy.none}>
+  <form>
+    <label class="small" for="sign">{copy.label}</label>
+    <input id="sign" type="search" value={examples[0]} autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
+    <p class="answer" role="status"><b>{found.name}</b> <span>{english && found.meaning}</span></p>
+    <p class="examples small">
+      <span>{copy.try}</span>
+      {examples.map((word) => <button type="button" value={word}>{word}</button>)}
+    </p>
+  </form>
+  <button class="clip" type="button" aria-label={copy.play}>
+    <Picture name="work/smog/sign" sizes="(max-width: 800px) 100vw, 45vw" />
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  </button>
+  {signs.map(({ name, meaning }) => (
+    <data hidden value={files[`./signs/${name.toLowerCase()}.mp4`]} data-name={name} data-meaning={english ? meaning : ""}></data>
+  ))}
+</div>
+<style>
+  .look-up {
+    --panel: #046355;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    padding: 0;
+    overflow: hidden;
+  }
+  form {
+    display: grid;
+    align-content: space-between;
+    gap: 2rem;
+    padding: var(--inset);
+  }
+  input {
+    width: 100%;
+    padding: 0.1em 0 0.2em;
+    border: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    font-size: var(--title);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    appearance: none;
+  }
+  input:focus {
+    outline: none;
+    border-color: #fff;
+    border-bottom-width: 2px;
+  }
+  input::-webkit-search-cancel-button {
+    display: none;
+  }
+  label + input {
+    margin-top: -1.5rem;
+  }
+  .answer {
+    min-height: 2.4em;
+    font-size: var(--large);
+    line-height: 1.16;
+    letter-spacing: -0.028em;
+  }
+  .answer b {
+    font-weight: 400;
+  }
+  .answer span {
+    opacity: 0.72;
+  }
+  .clip {
+    position: relative;
+    min-height: 27rem;
+    background: #0a6e57;
+  }
+  .clip :global(img),
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .clip :global(picture),
+  video {
+    transition: opacity 0.2s;
+  }
+  .clip:disabled {
+    cursor: default;
+  }
+  .clip:disabled :global(picture),
+  .clip:disabled video {
+    opacity: 0;
+  }
+  @media (max-width: 800px) {
+    .look-up {
+      grid-template-columns: 1fr;
+    }
+    .clip {
+      min-height: 0;
+      aspect-ratio: 9 / 8;
+    }
+  }
+</style>
+<script>
+  import { search } from "./search";
+
+  const box = document.querySelector<HTMLElement>(".look-up");
+  const field = box?.querySelector("input");
+  const video = box?.querySelector("video");
+  const [name, meaning] = box?.querySelectorAll<HTMLElement>(".answer > *") ?? [];
+  const clip = box?.querySelector<HTMLButtonElement>(".clip");
+  if (box && field && video && clip) {
+    let shown: string | undefined = name.textContent ?? "";
+    const clipOf = (name = "") =>
+      box.querySelector<HTMLDataElement>(`[data-name="${name}"]`);
+    const play = () => {
+      const file = clipOf(shown);
+      if (!file) return;
+      if (!video.src.endsWith(file.value)) video.src = file.value;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    };
+    // Shows what was found, or an empty clip: never the sign for another word.
+    const look = () => {
+      const sign = search(field.value);
+      const long = field.value.trim().length > 2;
+      name.textContent = sign?.name ?? "";
+      meaning.textContent =
+        (sign ? clipOf(sign.name)?.dataset.meaning : long && box.dataset.none) ||
+        "";
+      clip.disabled = !sign;
+      if (sign?.name === shown) return;
+      shown = sign?.name;
+      if (sign) play();
+      else video.pause();
+    };
+    field.addEventListener("input", look);
+    box.querySelector("form")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      play();
+    });
+    for (const button of box.querySelectorAll<HTMLButtonElement>(".examples button"))
+      button.addEventListener("click", () => {
+        field.value = button.value;
+        look();
+      });
+    clip.addEventListener("click", play);
+  }
+</script>
