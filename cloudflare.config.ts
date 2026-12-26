@@ -13,7 +13,8 @@ export default defineConfig(({ isPreview }) => ({
     previewUrls: true,
     observability: { enabled: true },
     // The CMS does its upkeep, and publishes what was scheduled, every minute.
-    triggers: [triggers.scheduled({ schedule: "* * * * *" })],
+    // Cloudflare refuses a Preview that has a schedule.
+    triggers: isPreview ? [] : [triggers.scheduled({ schedule: "* * * * *" })],
     env: {
       DB: bindings.d1(
         isPreview
